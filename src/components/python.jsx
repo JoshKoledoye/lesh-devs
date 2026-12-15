@@ -99,6 +99,45 @@ const PYTHON_LEVELS = [
       answer: 'Indentation (spaces)',
     },
   },
+
+  {
+    id: 4,
+    levelTag: 'LEVEL 04',
+    title: 'Math & Operators',
+    summary:
+      'Python turns numbers into useful results using arithmetic operators, special division tools for whole numbers and remainders, and shorthand assignment.',
+    sections: [
+      {
+        heading: 'Basic Math & Order of Operations',
+        body: 'Python uses + (add), - (subtract), * (multiply), and ** (exponents). Just like standard math, Python follows PEMDAS—running parentheses and exponents before multiplication, division, addition, and subtraction.',
+      },
+      {
+        heading: 'True Division, Floor Division & Modulo',
+        body: 'Single slash / always gives a decimal result (like 10 / 2 = 5.0). Double slash // performs floor division to drop the decimal, while % (modulo) gives only the leftover remainder after dividing.',
+      },
+      {
+        heading: 'Shorthand Variable Updates',
+        body: 'Instead of writing score = score + 10, Python lets you write score += 10. This works with -=, *=, and /= to keep counters and totals clean and easy to read.',
+      },
+    ],
+    checkpoints: [
+      'Use / for exact decimal division, // for whole-number floor division, and % to get the remainder.',
+      'Use ** for exponents and parentheses () whenever you want to control which calculation runs first.',
+      'Shorthand operators like += and -= update an existing variable without repeating its name.',
+    ],
+    code: `# Level 04: Math & Operators\ncoins = 17\nplayers = 5\n\nwhole_share = coins // players\nleftover = coins % players\nbonus = (2 + 3) ** 2\n\nscore = 100\nscore += bonus\n\nprint("Coins per player:", whole_share)\nprint("Coins left over:", leftover)\nprint("Total score:", score)`,
+    tryTask: 'Change coins to 23 and players to 4, then click "Open in Editor" to see how whole_share and leftover change.',
+    question: {
+      prompt: 'What value does the expression 19 % 4 return in Python?',
+      options: [
+        '4.75',
+        '4',
+        '3',
+        '1',
+      ],
+      answer: '3',
+    },
+  },
 ]
 
 export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
