@@ -525,6 +525,62 @@ const PYTHON_LEVELS = [
     ],
   },
 
+  {
+    id: 12,
+    levelTag: 'LEVEL 12',
+    title: 'Modules, Imports & the Standard Library',
+    summary:
+      'Instead of building every tool from scratch, Python lets you import ready-made code from modules and its built-in standard library—like math, random, and datetime—or split your own project into clean files.',
+    sections: [
+      {
+        heading: 'Importing Modules & Specific Functions',
+        body: 'A module is simply a Python file containing reusable functions, variables, or classes. You can bring in a whole module with import random and call random.choice(items), or import just what you need with from math import sqrt so you can call sqrt(16) directly.',
+      },
+      {
+        heading: 'Using Aliases with "as"',
+        body: 'When a module name is long or you want extra clarity, use as to give it a short nickname—like import datetime as dt. Aliases keep code tidy and help avoid name clashes between different modules.',
+      },
+      {
+        heading: 'Organizing Your Own Code & __name__ == "__main__"',
+        body: 'As your program grows, moving helper functions into their own .py file keeps your main file clean. Adding if __name__ == "__main__": around test or run code ensures it executes when you run that file directly, without accidentally running when another file imports it.',
+      },
+    ],
+    checkpoints: [
+      'Use import module_name to load a module, or from module_name import item to grab specific pieces.',
+      'Use as to create clean aliases (like import random as rnd) when helpful.',
+      'Guard direct-run code with if __name__ == "__main__": so importing a file stays side-effect free.',
+    ],
+    code: `# Level 12: Mystery loot spinner with standard library modules\nimport random\nfrom datetime import datetime\n\nloot_pool = ["Turbo Boots", "Laser Shield", "XP Magnet", "Mystery Key"]\npicked_item = random.choice(loot_pool)\nrolled_at = datetime.now().strftime("%H:%M:%S")\n\nprint(f"[{rolled_at}] You unlocked: {picked_item}!")`,
+    tryTask: 'Add two new items to loot_pool and use random.randint(1, 100) to print a bonus roll number, then run it in the editor.',
+    questions: [
+      {
+        prompt: 'What is the difference between "import math" and "from math import sqrt"?',
+        options: [
+          'import math deletes built-in functions, while from math import sqrt keeps all of them',
+          'import math loads the module so you access functions via math.sqrt(), while from math import sqrt lets you call sqrt() directly',
+          'from math import sqrt only works for external third-party packages',
+          'There is no difference in how you call the function',
+        ],
+        answer: 'import math loads the module so you access functions via math.sqrt(), while from math import sqrt lets you call sqrt() directly',
+      },
+      {
+        prompt: 'Why do developers put run code inside "if __name__ == \'__main__\':"?',
+        options: [
+          'To make loops run ten times faster',
+          'To prevent code from running automatically when the file is imported as a module by another file',
+          'To convert strings into integers automatically',
+          'To skip syntax checking in Python',
+        ],
+        answer: 'To prevent code from running automatically when the file is imported as a module by another file',
+      },
+      {
+        prompt: 'Which standard library module would you typically import to pick random items or numbers?',
+        options: ['random', 'math', 'string', 'sys'],
+        answer: 'random',
+      },
+    ],
+  },
+
 ]
 
 function getLevelQuestions(level) {
