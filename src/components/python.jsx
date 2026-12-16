@@ -138,6 +138,7 @@ const PYTHON_LEVELS = [
       answer: '3',
     },
   },
+
   {
     id: 5,
     levelTag: 'LEVEL 05',
@@ -198,7 +199,7 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-]
+ ]
 
 export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
   const [currentIdx, setCurrentIdx] = useState(0)
