@@ -468,7 +468,63 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-  
+
+  {
+    id: 11,
+    levelTag: 'LEVEL 11',
+    title: 'File Handling: Reading & Writing Files with with open',
+    summary:
+      'Variables only live in memory while a program runs—opening files with a with block lets Python save data to disk and read it back safely without leaving files open.',
+    sections: [
+      {
+        heading: 'Why Use with open()?',
+        body: 'Using open("notes.txt", "r") inside a with statement creates a context manager that automatically closes the file when the indented block finishes—even if an error happens halfway through. That prevents locked files and lost data.',
+      },
+      {
+        heading: 'File Modes: "r", "w", and "a"',
+        body: 'The mode string tells Python how you want to use the file: "r" reads an existing file, "w" writes a new file (or overwrites existing contents if the file already exists), and "a" appends new lines to the end without wiping what is already there.',
+      },
+      {
+        heading: 'Reading Lines Cleanly & Handling Missing Files',
+        body: 'You can loop directly over a file object with for line in f: to process one line at a time, and use .strip() to clean off trailing newline characters (\\n). Pairing with open() inside a try / except FileNotFoundError block keeps missing files from crashing your program.',
+      },
+    ],
+    checkpoints: [
+      'Always prefer with open(...) as f: so Python closes the file automatically when the block ends.',
+      'Be careful with "w" mode—it overwrites existing content—while "a" adds new text to the end.',
+      'Wrap file reads in try / except FileNotFoundError when a file might not exist yet.',
+    ],
+    code: `# Level 11: High-score log & safe reader\nlog_file = "high_scores.txt"\n\nwith open(log_file, "w", encoding="utf-8") as f:\n    f.write("PLAYER_ONE: 1200\\n")\n\nwith open(log_file, "a", encoding="utf-8") as f:\n    f.write("SPEED_RUNNER: 1540\\n")\n\ntry:\n    with open(log_file, "r", encoding="utf-8") as f:\n        for line in f:\n            print("Saved entry:", line.strip())\nexcept FileNotFoundError:\n    print("Score file not found yet.")`,
+    tryTask: 'Add another .write() line with your own gamer tag and score in append ("a") mode, then run it in the editor.',
+    questions: [
+      {
+        prompt: 'What is the biggest advantage of using "with open(...) as f:" instead of calling open() alone?',
+        options: [
+          'It automatically closes the file when the block finishes, even if an error occurs',
+          'It converts text files into JSON automatically',
+          'It compresses large files into zip archives',
+          'It lets you edit files without specifying a mode',
+        ],
+        answer: 'It automatically closes the file when the block finishes, even if an error occurs',
+      },
+      {
+        prompt: 'What happens when you open an existing file using mode "w" (write)?',
+        options: [
+          'Python appends new text to the bottom without changing existing lines',
+          'Python overwrites the file’s existing contents (or creates it if missing)',
+          'Python opens the file in read-only mode',
+          'Python immediately deletes the file from disk',
+        ],
+        answer: 'Python overwrites the file’s existing contents (or creates it if missing)',
+      },
+      {
+        prompt: 'Which mode should you use to add new log lines to the end of an existing file without erasing past entries?',
+        options: ['"r"', '"w"', '"a"', '"x"'],
+        answer: '"a"',
+      },
+    ],
+  },
+
 ]
 
 function getLevelQuestions(level) {
