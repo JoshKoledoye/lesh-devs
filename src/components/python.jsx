@@ -412,6 +412,63 @@ const PYTHON_LEVELS = [
       },
     ],
   },
+
+  {
+    id: 10,
+    levelTag: 'LEVEL 10',
+    title: 'Error Handling: Catching Crashes with try & except',
+    summary:
+      'Unexpected inputs or bad data can crash a program mid-run—try and except blocks let Python catch specific errors gracefully and keep your app running.',
+    sections: [
+      {
+        heading: 'Why Errors Happen & How try / except Works',
+        body: 'When Python hits a problem—like dividing by zero or turning "abc" into an int()—it raises an exception and stops the program unless handled. Code inside try runs normally, and if a matching error happens, Python jumps straight to except instead of crashing.',
+      },
+      {
+        heading: 'Catching Specific Errors Cleanly',
+        body: 'Catching specific exceptions like ValueError or ZeroDivisionError is much clearer than catching everything blindly. You can even stack multiple except blocks to give tailored feedback for different mistakes.',
+      },
+      {
+        heading: 'else & finally for Clean Wrap-Ups',
+        body: 'An optional else block runs only when the try block succeeds without any errors, while a finally block runs no matter what—great for cleanup messages or closing resources.',
+      },
+    ],
+    checkpoints: [
+      'Put code that might fail inside try and handle predictable problems in except instead of letting the program crash.',
+      'Target specific error types like ValueError or ZeroDivisionError when you know what mistake to expect.',
+      'Use else for success-only steps and finally for cleanup code that always runs.',
+    ],
+    code: `# Level 10: Safe potion split calculator\ndef split_potions(total_potions, party_size):\n    try:\n        potions = int(total_potions)\n        members = int(party_size)\n        share = potions / members\n    except ValueError:\n        return "Please enter valid whole numbers!"\n    except ZeroDivisionError:\n        return "Party size cannot be zero!"\n    else:\n        return f"Each hero gets {share:.1f} potions."\n    finally:\n        print("Potion check finished.")\n\nprint(split_potions("9", "3"))\nprint(split_potions("9", "0"))\nprint(split_potions("abc", "2"))`,
+    tryTask: 'Change split_potions("9", "0") to split_potions("10", "4") and run it in the editor to see how else and finally behave.',
+    questions: [
+      {
+        prompt: 'What happens when an error occurs inside a try block that has a matching except block?',
+        options: [
+          'The program immediately deletes the broken file',
+          'Python jumps to the matching except block instead of crashing with an unhandled traceback',
+          'Python skips the rest of the entire script permanently',
+          'The except block is ignored unless a while loop is used',
+        ],
+        answer: 'Python jumps to the matching except block instead of crashing with an unhandled traceback',
+      },
+      {
+        prompt: 'Which exception is typically raised when dividing a number by 0 in Python?',
+        options: ['ValueError', 'ZeroDivisionError', 'KeyError', 'IndexError'],
+        answer: 'ZeroDivisionError',
+      },
+      {
+        prompt: 'When does code inside a finally block run?',
+        options: [
+          'Only when an error happens',
+          'Only when no error happens',
+          'Always, whether an error occurred or not',
+          'Only inside functions that do not use return',
+        ],
+        answer: 'Always, whether an error occurred or not',
+      },
+    ],
+  },
+  
 ]
 
 function getLevelQuestions(level) {
