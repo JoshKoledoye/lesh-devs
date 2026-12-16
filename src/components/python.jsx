@@ -355,6 +355,63 @@ const PYTHON_LEVELS = [
       },
     ],
   },
+
+
+  {
+    id: 9,
+    levelTag: 'LEVEL 09',
+    title: 'Dictionaries: Storing Data as Key-Value Pairs',
+    summary:
+      'Dictionaries store data in labeled key-value pairs inside curly braces { }, letting you look up values by name instead of guessing numeric positions.',
+    sections: [
+      {
+        heading: 'Keys, Values & Fast Lookups',
+        body: 'A dictionary connects each key to a value using a colon :, such as player = {"name": "Kai", "level": 9, "hp": 100}. Instead of remembering an index number like 0 or 1, you grab data straight by key—like player["hp"]—or safely with player.get("hp", 0) so missing keys do not crash your program.',
+      },
+      {
+        heading: 'Adding, Updating & Removing Entries',
+        body: 'Dictionaries are mutable, so you can add a new key or update an existing one with dict[key] = value, such as player["hp"] = 85 or player["mana"] = 40. Use .pop(key) or del dict[key] when you need to remove an entry.',
+      },
+      {
+        heading: 'Looping Through Keys, Values & Items',
+        body: 'You can iterate cleanly over a dictionary with .keys(), .values(), or .items()—where .items() gives both the key and value together in a for loop.',
+      },
+    ],
+    checkpoints: [
+      'Dictionaries {key: value} pair unique keys with values for clear, named lookups.',
+      'Use .get(key, default) when a key might not exist so your code avoids KeyError crashes.',
+      'Loop with .items() when you want both the key and value on each pass.',
+    ],
+    code: `# Level 09: Player load-out dictionary\nloadout = {\n    "hero": "Nova",\n    "weapon": "Plasma Bow",\n    "gold": 250,\n}\n\nloadout["gold"] += 75\nloadout["pet"] = "Mini Drone"\n\nfor stat, detail in loadout.items():\n    print(f"{stat}: {detail}")\n\nprint("Shield check:", loadout.get("shield", "None equipped"))`,
+    tryTask: 'Add a "rank" key to loadout and change "gold" in the editor, then click "Open in Editor" to see the updated output.',
+    questions: [
+      {
+        prompt: 'Why is dict.get("score", 0) often safer than writing dict["score"] directly?',
+        options: [
+          'It automatically deletes "score" after reading it',
+          'It returns 0 instead of raising a KeyError if "score" is missing',
+          'It sorts the dictionary keys in reverse order',
+          'It converts all values in the dictionary to integers',
+        ],
+        answer: 'It returns 0 instead of raising a KeyError if "score" is missing',
+      },
+      {
+        prompt: 'Which dictionary method gives you both the key and the value when looping with a for loop?',
+        options: ['.keys()', '.values()', '.items()', '.pairs()'],
+        answer: '.items()',
+      },
+      {
+        prompt: 'What happens if you assign loadout["gold"] = 500 on an existing key?',
+        options: [
+          'It creates a second "gold" key with a different value',
+          'It updates the existing "gold" value to 500',
+          'It removes "gold" from the dictionary',
+          'It raises a TypeError because keys cannot be changed',
+        ],
+        answer: 'It updates the existing "gold" value to 500',
+      },
+    ],
+  },
 ]
 
 function getLevelQuestions(level) {
