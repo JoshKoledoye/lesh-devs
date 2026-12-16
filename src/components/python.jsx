@@ -187,6 +187,59 @@ const PYTHON_LEVELS = [
       },
     ],
   },
+
+
+  {
+    id: 6,
+    levelTag: 'LEVEL 06',
+    title: 'Strings, String Formatting & String Methods',
+    summary:
+      'Strings store text in Python, and learning how to slice characters, clean up messy input with string methods, and build clear messages with f-strings is essential for real programs.',
+    sections: [
+      {
+        heading: 'Strings, Indexing, Length & Slicing',
+        body: 'Every character in a string sits at a numbered index starting from 0 on the left (and -1 from the right for counting backward). You can check how many characters a string has using len(text), read one character with text[index], or slice a range of characters with text[start:end]—which starts at start and stops right before end. Because strings in Python are immutable, operations like slicing or methods never change the original string directly; they create and return a new string.',
+      },
+      {
+        heading: 'Cleaning & Transforming Text with String Methods',
+        body: 'Real user input is often messy, with extra spaces, mixed letter cases, or unwanted words. Python gives strings built-in methods you call with a dot: .strip() trims spaces from the start and end, .lower() and .upper() convert letters to lowercase or UPPERCASE, .title() capitalizes the first letter of each word, .replace(old, new) swaps matching text, and .split() chops a string into a list of pieces (by spaces if no separator is given).',
+      },
+      {
+        heading: 'String Formatting with f-Strings & Escape Characters',
+        body: 'Instead of gluing text together with + and converting numbers with str(), place an f before your quotes—like f"Score: {score}"—to embed variables, math, or method calls straight inside { } braces. You can also format numbers inside f-strings, such as {price:.2f} to show two decimal places. When you need special characters inside text, escape sequences help: \\n starts a new line, \\t adds a tab, and \\" or \\\' lets you put quotes inside a string without ending it early.',
+      },
+    ],
+    checkpoints: [
+      'Indexing starts at 0, negative indexes count from the end (-1 is the last character), and [start:end] stops before end.',
+      'Strings are immutable: methods like .strip(), .lower(), .upper(), .replace(), and .split() return new values without altering the original string.',
+      'f-strings (f"...{expr}...") cleanly insert variables and format numbers, while escape sequences like \\n and \\" handle special characters.',
+    ],
+    code: `# Level 06: Strings, Formatting & String Methods\nraw_name = "  ada lovelace  "\nclean_name = raw_name.strip().title()\nfirst_name = clean_name.split()[0]\nprogress = 75.5\n\nreport = (\n    f"Student: {clean_name} (first: {first_name})\\n"\n    f"Initials: {clean_name[0]}.{clean_name.split()[1][0]}.\\n"\n    f"Completion: {progress:.1f}%"\n)\n\nprint(report)\nprint("Updated label:", report.replace("Student:", "Learner:"))`,
+    tryTask: 'Change raw_name and progress in the editor, add a .upper() call, and click "Open in Editor" to see how the formatted output updates.',
+    questions: [
+      {
+        prompt: 'What does an f-string like f"Total: ${amount:.2f}" do when amount is 12.5?',
+        options: [
+          'It inserts 12.50 formatted to two decimal places inside the text',
+          'It deletes the amount variable after printing',
+          'It turns the string into a list of numbers',
+          'It only works if amount is a whole integer',
+        ],
+        answer: 'It inserts 12.50 formatted to two decimal places inside the text',
+      },
+      {
+        prompt: 'Which string method removes extra spaces from the beginning and end of a string?',
+        options: ['.trim()', '.strip()', '.clean()', '.split()'],
+        answer: '.strip()',
+      },
+      {
+        prompt: 'If code_word = "PYTHON", what does code_word[1:4] return?',
+        options: ['"PYT"', '"YTH"', '"YTHO"', '"HON"'],
+        answer: '"YTH"',
+      },
+    ],
+  },
+  
 ]
 
 function getLevelQuestions(level) {
