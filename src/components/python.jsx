@@ -237,6 +237,62 @@ const PYTHON_LEVELS = [
       },
     ],
   },
+
+  {
+    id: 7,
+    levelTag: 'LEVEL 07',
+    title: 'Lists, Tuples & Sets',
+    summary:
+      'Collections let you store multiple items in one place—lists hold ordered, changeable items, tuples keep fixed data safe, and sets store unique items with no duplicates.',
+    sections: [
+      {
+        heading: 'Lists: Ordered & Changeable Collections',
+        body: 'A list uses square brackets [ ] to store items in order, like inventory = ["sword", "shield", "potion"]. You can access items by index (inventory[0] is "sword"), add items with .append(), insert or remove items with .remove() or .pop(), and loop through them with a for loop.',
+      },
+      {
+        heading: 'Tuples: Fixed, Read-Only Data',
+        body: 'A tuple uses parentheses ( )—for example, spawn_point = (10, 20). Unlike lists, tuples cannot be modified after creation, which makes them handy for coordinates, RGB colors, or settings you want to protect from accidental changes.',
+      },
+      {
+        heading: 'Sets: Unique Items & Fast Membership',
+        body: 'A set uses curly braces { } (use set() for an empty set) and automatically removes duplicate values. Sets are great when you only care whether an item exists (using in) or want to compare groups without repeats.',
+      },
+    ],
+    checkpoints: [
+      'Lists [ ] are ordered and mutable: use .append() to add items and indexing/slicing to read or update them.',
+      'Tuples ( ) are ordered but immutable—great for fixed pairs or constants that should not change.',
+      'Sets { } keep only unique elements and do not guarantee index order.',
+    ],
+    code: `# Level 07: Bro Code style RPG backpack & loot\nbackpack = ["sword", "potion", "map"]\nbackpack.append("shield")\nbackpack.remove("potion")\n\nspawn_coords = (120, 45)\nunlocked_badges = {"first_win", "speedrun", "first_win"}\n\nprint("Backpack items:", backpack)\nprint("Spawn at:", spawn_coords)\nprint("Unique badges:", unlocked_badges)`,
+    tryTask: 'Append a new item like "torch" to backpack and add another badge to unlocked_badges, then click "Open in Editor".',
+    questions: [
+      {
+        prompt: 'Which collection type in Python can be changed in place using .append() and .remove()?',
+        options: ['Tuple ( )', 'List [ ]', 'String "..."', 'Integer'],
+        answer: 'List [ ]',
+      },
+      {
+        prompt: 'What happens when you put duplicate values like ["a", "b", "a"] into a set?',
+        options: [
+          'Python raises a TypeError',
+          'Duplicate values are removed so only unique items remain',
+          'The set turns into a sorted list',
+          'Each duplicate gets multiplied by 2',
+        ],
+        answer: 'Duplicate values are removed so only unique items remain',
+      },
+      {
+        prompt: 'Why might you use a tuple instead of a list for coordinates like (100, 250)?',
+        options: [
+          'Tuples cannot hold numbers',
+          'Tuples are immutable, helping prevent accidental changes to fixed data',
+          'Tuples automatically sort items alphabetically',
+          'Tuples only work inside while loops',
+        ],
+        answer: 'Tuples are immutable, helping prevent accidental changes to fixed data',
+      },
+    ],
+  },
 ]
 
 function getLevelQuestions(level) {
