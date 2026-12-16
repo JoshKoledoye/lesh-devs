@@ -212,7 +212,7 @@ const PYTHON_LEVELS = [
       'Strings are immutable: methods like .strip(), .lower(), .upper(), .replace(), and .split() return new values without altering the original string.',
       'f-strings (f"...{expr}...") cleanly insert variables and format numbers, while escape sequences like \\n and \\" handle special characters.',
     ],
-    code: `# Level 06: Bro Code style pizza order receipt\npizza_topping = "  pepperoni  "\nclean_topping = pizza_topping.strip().capitalize()\nslices = 8\nprice_per_slice = 2.5\n\nreceipt = (\n    f"Order Summary:\\n"\n    f"Topping: {clean_topping} (first letter: {clean_topping[0]})\\n"\n    f"Slices: {slices} | Total: \${slices * price_per_slice:.2f}"\n)\n\nprint(receipt)\nprint("Shout mode:", clean_topping.upper())`,
+    code: `# Level 06: Pizza order receipt\npizza_topping = "  pepperoni  "\nclean_topping = pizza_topping.strip().capitalize()\nslices = 8\nprice_per_slice = 2.5\n\nreceipt = (\n    f"Order Summary:\\n"\n    f"Topping: {clean_topping} (first letter: {clean_topping[0]})\\n"\n    f"Slices: {slices} | Total: \${slices * price_per_slice:.2f}"\n)\n\nprint(receipt)\nprint("Shout mode:", clean_topping.upper())`,
     tryTask: 'Change pizza_topping to "  extra cheese  " and slices to 6, then click "Open in Editor" to see the updated pizza order.',
     questions: [
       {
@@ -237,7 +237,6 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-
   {
     id: 7,
     levelTag: 'LEVEL 07',
@@ -263,7 +262,7 @@ const PYTHON_LEVELS = [
       'Tuples ( ) are ordered but immutable—great for fixed pairs or constants that should not change.',
       'Sets { } keep only unique elements and do not guarantee index order.',
     ],
-    code: `# Level 07: Bro Code style RPG backpack & loot\nbackpack = ["sword", "potion", "map"]\nbackpack.append("shield")\nbackpack.remove("potion")\n\nspawn_coords = (120, 45)\nunlocked_badges = {"first_win", "speedrun", "first_win"}\n\nprint("Backpack items:", backpack)\nprint("Spawn at:", spawn_coords)\nprint("Unique badges:", unlocked_badges)`,
+    code: `# Level 07: RPG backpack & loot\nbackpack = ["sword", "potion", "map"]\nbackpack.append("shield")\nbackpack.remove("potion")\n\nspawn_coords = (120, 45)\nunlocked_badges = {"first_win", "speedrun", "first_win"}\n\nprint("Backpack items:", backpack)\nprint("Spawn at:", spawn_coords)\nprint("Unique badges:", unlocked_badges)`,
     tryTask: 'Append a new item like "torch" to backpack and add another badge to unlocked_badges, then click "Open in Editor".',
     questions: [
       {
@@ -293,8 +292,6 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-
-
   {
     id: 8,
     levelTag: 'LEVEL 08',
@@ -355,8 +352,6 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-
-
   {
     id: 9,
     levelTag: 'LEVEL 09',
@@ -412,7 +407,6 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-
   {
     id: 10,
     levelTag: 'LEVEL 10',
@@ -468,7 +462,6 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-
   {
     id: 11,
     levelTag: 'LEVEL 11',
@@ -524,7 +517,6 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-
   {
     id: 12,
     levelTag: 'LEVEL 12',
@@ -580,15 +572,29 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-
-
   {
     id: 13,
     levelTag: 'BONUS LEVEL',
     title: "What's next?",
     summary:
       'You now have the core Python building blocks down—variables, decisions, loops, strings, collections, functions, dictionaries, error handling, files, and modules. Next comes picking a direction that excites you and building real projects.',
-    vectorDiagram: 'whats-next',
+    vectorScenes: [
+      {
+        id: 'ai-quantum',
+        label: 'AI / ML, Data & Quantum',
+        caption: 'Model training loops, data pipelines & quantum states',
+      },
+      {
+        id: 'backend-fintech',
+        label: 'Backend, APIs & FinTech',
+        caption: 'Fast endpoints, app logic & reliable transaction checks',
+      },
+      {
+        id: 'devops-sec',
+        label: 'DevOps, Security & Wildcards',
+        caption: 'Automated pipelines, threat checks & creative tech',
+      },
+    ],
     sections: [
       {
         heading: 'AI/ML, Data Science & Quantum Computing',
@@ -643,7 +649,6 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-
 ]
 
 function getLevelQuestions(level) {
@@ -659,8 +664,9 @@ export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
   const [questionIdx, setQuestionIdx] = useState(0)
   const [solvedQuestions, setSolvedQuestions] = useState([])
   const [selectedOption, setSelectedOption] = useState('')
-  const [attemptState, setAttemptState] = useState('idle') // 'idle' | 'correct' | 'wrong'
+  const [attemptState, setAttemptState] = useState('idle')
   const [statusMessage, setStatusMessage] = useState('')
+  const [vectorSceneId, setVectorSceneId] = useState('ai-quantum')
 
   const level = PYTHON_LEVELS[currentIdx]
   const levelQuestions = getLevelQuestions(level)
@@ -680,6 +686,7 @@ export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
     setSelectedOption('')
     setStatusMessage('')
     setAttemptState('idle')
+    setVectorSceneId('ai-quantum')
   }
 
   function handleSelectLevel(idx) {
@@ -802,6 +809,244 @@ export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
               <p>{sec.body}</p>
             </div>
           ))}
+
+          {Array.isArray(level.vectorScenes) && level.vectorScenes.length > 0 && (
+            <div className="lesson-block-card vector-stage-card">
+              <div className="vector-stage-head">
+                <div>
+                  <span className="section-kicker">ANIMATED VECTOR MAP</span>
+                  <h3>Explore Where Python Can Take You</h3>
+                </div>
+
+                <div className="vector-scene-tabs" role="tablist" aria-label="Future Python Tracks">
+                  {level.vectorScenes.map((scene) => (
+                    <button
+                      type="button"
+                      key={scene.id}
+                      role="tab"
+                      aria-selected={vectorSceneId === scene.id}
+                      className={`vector-scene-btn duo-3d ${
+                        vectorSceneId === scene.id ? 'active' : ''
+                      }`}
+                      onClick={() => setVectorSceneId(scene.id)}
+                    >
+                      {scene.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="vector-canvas-wrap">
+                {vectorSceneId === 'ai-quantum' && (
+                  <svg
+                    viewBox="0 0 640 210"
+                    className="vector-svg scene-ai"
+                    role="img"
+                    aria-label="Animated vector diagram for AI, Machine Learning, Data Science, and Quantum Computing"
+                  >
+                    <path
+                      className="vec-draw-path vec-path-1"
+                      d="M 90 105 L 235 55 L 385 105 L 530 65"
+                      fill="none"
+                      stroke="#38bdf8"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      className="vec-draw-path vec-path-2"
+                      d="M 90 105 L 235 155 L 385 105 L 530 145"
+                      fill="none"
+                      stroke="#22c55e"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+
+                    <g className="vec-float-slow">
+                      <circle cx="90" cy="105" r="24" fill="#1e293b" stroke="#38bdf8" strokeWidth="3" />
+                      <text x="90" y="109" textAnchor="middle" fill="#ffffff" fontSize="11" fontFamily="monospace">
+                        DATA
+                      </text>
+                    </g>
+
+                    <g className="vec-float-alt">
+                      <circle cx="235" cy="55" r="22" fill="#1e293b" stroke="#38bdf8" strokeWidth="2.5" />
+                      <text x="235" y="59" textAnchor="middle" fill="#38bdf8" fontSize="10" fontFamily="monospace">
+                        ML
+                      </text>
+                    </g>
+
+                    <g className="vec-float-slow">
+                      <circle cx="235" cy="155" r="22" fill="#1e293b" stroke="#22c55e" strokeWidth="2.5" />
+                      <text x="235" y="159" textAnchor="middle" fill="#86efac" fontSize="10" fontFamily="monospace">
+                        PANDAS
+                      </text>
+                    </g>
+
+                    <g className="vec-pulse-node">
+                      <circle cx="385" cy="105" r="28" fill="#0f172a" stroke="#38bdf8" strokeWidth="3.5" />
+                      <text x="385" y="109" textAnchor="middle" fill="#ffffff" fontSize="11" fontFamily="monospace">
+                        AI/PYTORCH
+                      </text>
+                    </g>
+
+                    <g transform="translate(530, 105)">
+                      <circle
+                        className="vec-orbit-ring"
+                        cx="0"
+                        cy="0"
+                        r="34"
+                        fill="none"
+                        stroke="#38bdf8"
+                        strokeWidth="2"
+                        strokeDasharray="8 6"
+                      />
+                      <ellipse
+                        cx="0"
+                        cy="0"
+                        rx="38"
+                        ry="14"
+                        fill="none"
+                        stroke="#a78bfa"
+                        strokeWidth="2"
+                      />
+                      <circle cx="0" cy="0" r="8" fill="#38bdf8" />
+                      <text x="0" y="54" textAnchor="middle" fill="#e2e8f0" fontSize="10" fontFamily="monospace">
+                        QUANTUM
+                      </text>
+                    </g>
+                  </svg>
+                )}
+
+                {vectorSceneId === 'backend-fintech' && (
+                  <svg
+                    viewBox="0 0 640 210"
+                    className="vector-svg scene-api"
+                    role="img"
+                    aria-label="Animated vector diagram for Backend APIs, App Development, and FinTech"
+                  >
+                    <path
+                      className="vec-draw-path vec-path-1"
+                      d="M 110 105 H 295 H 495"
+                      fill="none"
+                      stroke="#38bdf8"
+                      strokeWidth="3.5"
+                      strokeDasharray="10 8"
+                    />
+                    <path
+                      className="vec-draw-path vec-path-2"
+                      d="M 295 105 V 48 M 295 105 V 162"
+                      fill="none"
+                      stroke="#38bdf8"
+                      strokeWidth="2.5"
+                    />
+
+                    <g className="vec-float-slow">
+                      <rect x="55" y="72" width="110" height="66" rx="12" fill="#1e293b" stroke="#38bdf8" strokeWidth="2.5" />
+                      <text x="110" y="102" textAnchor="middle" fill="#ffffff" fontSize="11" fontFamily="monospace">
+                        APP / UI
+                      </text>
+                      <text x="110" y="119" textAnchor="middle" fill="#94a3b8" fontSize="9" fontFamily="monospace">
+                        GET / POST
+                      </text>
+                    </g>
+
+                    <g className="vec-pulse-node">
+                      <rect x="235" y="70" width="120" height="70" rx="14" fill="#0f172a" stroke="#38bdf8" strokeWidth="3" />
+                      <text x="295" y="102" textAnchor="middle" fill="#38bdf8" fontSize="11" fontFamily="monospace">
+                        API SERVER
+                      </text>
+                      <text x="295" y="120" textAnchor="middle" fill="#e2e8f0" fontSize="9" fontFamily="monospace">
+                        FastAPI / Django
+                      </text>
+                    </g>
+
+                    <g className="vec-float-alt">
+                      <rect x="440" y="72" width="130" height="66" rx="12" fill="#1e293b" stroke="#22c55e" strokeWidth="2.5" />
+                      <text x="505" y="102" textAnchor="middle" fill="#86efac" fontSize="11" fontFamily="monospace">
+                        FINTECH LEDGER
+                      </text>
+                      <text x="505" y="119" textAnchor="middle" fill="#cbd5e1" fontSize="9" fontFamily="monospace">
+                        BALANCES &amp; RULES
+                      </text>
+                    </g>
+
+                    <circle className="vec-packet" cx="110" cy="105" r="6" fill="#38bdf8" />
+                  </svg>
+                )}
+
+                {vectorSceneId === 'devops-sec' && (
+                  <svg
+                    viewBox="0 0 640 210"
+                    className="vector-svg scene-sec"
+                    role="img"
+                    aria-label="Animated vector diagram for DevOps, Cybersecurity, and Creative Wildcards"
+                  >
+                    <path
+                      className="vec-draw-path vec-path-1"
+                      d="M 85 105 C 165 45, 235 165, 320 105 C 405 45, 475 165, 555 105"
+                      fill="none"
+                      stroke="#38bdf8"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+
+                    <g className="vec-float-slow" transform="translate(175, 105)">
+                      <path
+                        d="M 0 -28 L 24 -18 V 4 C 24 20, 12 31, 0 36 C -12 31, -24 20, -24 4 V -18 Z"
+                        fill="#0f172a"
+                        stroke="#38bdf8"
+                        strokeWidth="2.5"
+                      />
+                      <path
+                        d="M -9 3 L -2 10 L 11 -5"
+                        fill="none"
+                        stroke="#22c55e"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <text x="0" y="52" textAnchor="middle" fill="#e2e8f0" fontSize="10" fontFamily="monospace">
+                        CYBERSEC
+                      </text>
+                    </g>
+
+                    <g transform="translate(320, 105)">
+                      <circle
+                        className="vec-orbit-ring"
+                        cx="0"
+                        cy="0"
+                        r="26"
+                        fill="#1e293b"
+                        stroke="#38bdf8"
+                        strokeWidth="3"
+                        strokeDasharray="10 6"
+                      />
+                      <circle cx="0" cy="0" r="9" fill="#38bdf8" />
+                      <text x="0" y="48" textAnchor="middle" fill="#38bdf8" fontSize="10" fontFamily="monospace">
+                        DEVOPS
+                      </text>
+                    </g>
+
+                    <g className="vec-float-alt" transform="translate(475, 105)">
+                      <polygon
+                        points="0,-26 8,-8 26,0 8,8 0,26 -8,8 -26,0 -8,-8"
+                        fill="#1e293b"
+                        stroke="#f59e0b"
+                        strokeWidth="2.5"
+                      />
+                      <text x="0" y="48" textAnchor="middle" fill="#fde68a" fontSize="10" fontFamily="monospace">
+                        WILDCARDS
+                      </text>
+                    </g>
+                  </svg>
+                )}
+              </div>
+
+              <p className="vector-caption">
+                {level.vectorScenes.find((s) => s.id === vectorSceneId)?.caption}
+              </p>
+            </div>
+          )}
 
           <div className="lesson-block-card">
             <span className="section-kicker">CHECKPOINTS</span>
