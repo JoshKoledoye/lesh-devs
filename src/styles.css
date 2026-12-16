@@ -1385,4 +1385,29 @@ body {
     background: var(--neon-blue-tint);
     box-shadow: inset 0 3px 0 var(--neon-blue);
   }
+
+  .section-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .holomat-lang-tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+    gap: 8px;
+  }
+
+  .holomat-lang-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .holo-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
 }
