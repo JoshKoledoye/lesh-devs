@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import CodeBlock from './CodeBlock'
 
 const PYTHON_LEVELS = [
@@ -187,14 +187,12 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-
-
   {
     id: 6,
     levelTag: 'LEVEL 06',
     title: 'Strings, String Formatting & String Methods',
     summary:
-      'Strings store text in Python, and learning how to slice characters, clean up messy input with string methods, and build clear messages with f-strings is essential for real programs.',
+      'Strings store text in Python, and learning how to slice characters, clean up messy input with string methods, and build clear messages with f-strings makes your output crisp and readable.',
     sections: [
       {
         heading: 'Strings, Indexing, Length & Slicing',
@@ -214,11 +212,11 @@ const PYTHON_LEVELS = [
       'Strings are immutable: methods like .strip(), .lower(), .upper(), .replace(), and .split() return new values without altering the original string.',
       'f-strings (f"...{expr}...") cleanly insert variables and format numbers, while escape sequences like \\n and \\" handle special characters.',
     ],
-    code: `# Level 06: Strings, Formatting & String Methods\nraw_name = "  ada lovelace  "\nclean_name = raw_name.strip().title()\nfirst_name = clean_name.split()[0]\nprogress = 75.5\n\nreport = (\n    f"Student: {clean_name} (first: {first_name})\\n"\n    f"Initials: {clean_name[0]}.{clean_name.split()[1][0]}.\\n"\n    f"Completion: {progress:.1f}%"\n)\n\nprint(report)\nprint("Updated label:", report.replace("Student:", "Learner:"))`,
-    tryTask: 'Change raw_name and progress in the editor, add a .upper() call, and click "Open in Editor" to see how the formatted output updates.',
+    code: `# Level 06: Bro Code style pizza order receipt\npizza_topping = "  pepperoni  "\nclean_topping = pizza_topping.strip().capitalize()\nslices = 8\nprice_per_slice = 2.5\n\nreceipt = (\n    f"Order Summary:\\n"\n    f"Topping: {clean_topping} (first letter: {clean_topping[0]})\\n"\n    f"Slices: {slices} | Total: \${slices * price_per_slice:.2f}"\n)\n\nprint(receipt)\nprint("Shout mode:", clean_topping.upper())`,
+    tryTask: 'Change pizza_topping to "  extra cheese  " and slices to 6, then click "Open in Editor" to see the updated pizza order.',
     questions: [
       {
-        prompt: 'What does an f-string like f"Total: ${amount:.2f}" do when amount is 12.5?',
+        prompt: 'What does an f-string like f"Total: \${amount:.2f}" do when amount is 12.5?',
         options: [
           'It inserts 12.50 formatted to two decimal places inside the text',
           'It deletes the amount variable after printing',
@@ -239,7 +237,6 @@ const PYTHON_LEVELS = [
       },
     ],
   },
-  
 ]
 
 function getLevelQuestions(level) {
@@ -266,12 +263,16 @@ export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
     levelQuestions.every((_, idx) => solvedQuestions.includes(idx))
   const isNextUnlocked = allLevelQuestionsSolved || currentIdx < highestUnlocked
 
-  function resetLevelState(passedAlready = false) {
+  useEffect(() => {
+    document.getElementById('python-track')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [currentIdx])
+
+  function resetLevelState() {
     setQuestionIdx(0)
-    setSolvedQuestions(passedAlready ? levelQuestions.map((_, i) => i) : [])
+    setSolvedQuestions([])
     setSelectedOption('')
     setStatusMessage('')
-    setAttemptState(passedAlready ? 'correct' : 'idle')
+    setAttemptState('idle')
   }
 
   function handleSelectLevel(idx) {
@@ -282,14 +283,8 @@ export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
       )
       return
     }
-    const targetQuestions = getLevelQuestions(PYTHON_LEVELS[idx])
-    const alreadyPassed = idx < highestUnlocked
     setCurrentIdx(idx)
-    setQuestionIdx(0)
-    setSolvedQuestions(alreadyPassed ? targetQuestions.map((_, i) => i) : [])
-    setSelectedOption('')
-    setStatusMessage('')
-    setAttemptState(alreadyPassed ? 'correct' : 'idle')
+    resetLevelState()
   }
 
   function handleVerifyAnswer() {
@@ -349,9 +344,8 @@ export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
       return
     }
     if (currentIdx < PYTHON_LEVELS.length - 1) {
-      const nextIdx = currentIdx + 1
-      resetLevelState(nextIdx < highestUnlocked)
-      setCurrentIdx(nextIdx)
+      resetLevelState()
+      setCurrentIdx((prev) => prev + 1)
     }
   }
 
