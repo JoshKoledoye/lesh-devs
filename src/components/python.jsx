@@ -99,7 +99,6 @@ const PYTHON_LEVELS = [
       answer: 'Indentation (spaces)',
     },
   },
-
   {
     id: 4,
     levelTag: 'LEVEL 04',
@@ -129,16 +128,10 @@ const PYTHON_LEVELS = [
     tryTask: 'Change coins to 23 and players to 4, then click "Open in Editor" to see how whole_share and leftover change.',
     question: {
       prompt: 'What value does the expression 19 % 4 return in Python?',
-      options: [
-        '4.75',
-        '4',
-        '3',
-        '1',
-      ],
+      options: ['4.75', '4', '3', '1'],
       answer: '3',
     },
   },
-
   {
     id: 5,
     levelTag: 'LEVEL 05',
@@ -169,12 +162,7 @@ const PYTHON_LEVELS = [
     questions: [
       {
         prompt: 'Which numbers does range(4) generate in a Python for loop?',
-        options: [
-          '1, 2, 3, 4',
-          '0, 1, 2, 3',
-          '0, 1, 2, 3, 4',
-          '1, 2, 3',
-        ],
+        options: ['1, 2, 3, 4', '0, 1, 2, 3', '0, 1, 2, 3, 4', '1, 2, 3'],
         answer: '0, 1, 2, 3',
       },
       {
@@ -199,19 +187,35 @@ const PYTHON_LEVELS = [
       },
     ],
   },
- ]
+]
+
+function getLevelQuestions(level) {
+  if (Array.isArray(level.questions) && level.questions.length > 0) {
+    return level.questions
+  }
+  return level.question ? [level.question] : []
+}
 
 export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
   const [currentIdx, setCurrentIdx] = useState(0)
   const [highestUnlocked, setHighestUnlocked] = useState(0)
+  const [questionIdx, setQuestionIdx] = useState(0)
+  const [solvedQuestions, setSolvedQuestions] = useState([])
   const [selectedOption, setSelectedOption] = useState('')
   const [attemptState, setAttemptState] = useState('idle') // 'idle' | 'correct' | 'wrong'
   const [statusMessage, setStatusMessage] = useState('')
 
   const level = PYTHON_LEVELS[currentIdx]
-  const isNextUnlocked = attemptState === 'correct' || currentIdx < highestUnlocked
+  const levelQuestions = getLevelQuestions(level)
+  const activeQuestion = levelQuestions[questionIdx] || levelQuestions[0]
+  const allLevelQuestionsSolved =
+    levelQuestions.length > 0 &&
+    levelQuestions.every((_, idx) => solvedQuestions.includes(idx))
+  const isNextUnlocked = allLevelQuestionsSolved || currentIdx < highestUnlocked
 
-  function resetQuizState(passedAlready = false) {
+  function resetLevelState(passedAlready = false) {
+    setQuestionIdx(0)
+    setSolvedQuestions(passedAlready ? levelQuestions.map((_, i) => i) : [])
     setSelectedOption('')
     setStatusMessage('')
     setAttemptState(passedAlready ? 'correct' : 'idle')
@@ -225,42 +229,76 @@ export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
       )
       return
     }
+    const targetQuestions = getLevelQuestions(PYTHON_LEVELS[idx])
+    const alreadyPassed = idx < highestUnlocked
     setCurrentIdx(idx)
-    resetQuizState(idx < highestUnlocked)
+    setQuestionIdx(0)
+    setSolvedQuestions(alreadyPassed ? targetQuestions.map((_, i) => i) : [])
+    setSelectedOption('')
+    setStatusMessage('')
+    setAttemptState(alreadyPassed ? 'correct' : 'idle')
   }
 
   function handleVerifyAnswer() {
-    if (!selectedOption) return
+    if (!selectedOption || !activeQuestion) return
 
-    if (selectedOption === level.question.answer) {
+    if (selectedOption === activeQuestion.answer) {
+      const updatedSolved = solvedQuestions.includes(questionIdx)
+        ? solvedQuestions
+        : [...solvedQuestions, questionIdx]
+      setSolvedQuestions(updatedSolved)
       setAttemptState('correct')
-      const nextUnlock = Math.max(
-        highestUnlocked,
-        Math.min(PYTHON_LEVELS.length - 1, currentIdx + 1)
-      )
-      setHighestUnlocked(nextUnlock)
-      setStatusMessage('Spot on! Level verified—you can move to the next level.')
-      if (onCompleteLevel) {
-        onCompleteLevel(level.id)
+
+      const finishedAll = updatedSolved.length === levelQuestions.length
+      if (finishedAll) {
+        const nextUnlock = Math.max(
+          highestUnlocked,
+          Math.min(PYTHON_LEVELS.length - 1, currentIdx + 1)
+        )
+        setHighestUnlocked(nextUnlock)
+        setStatusMessage(
+          `Spot on! All ${levelQuestions.length} check${
+            levelQuestions.length > 1 ? 's' : ''
+          } passed—you can move to the next level.`
+        )
+        if (onCompleteLevel) {
+          onCompleteLevel(level.id)
+        }
+      } else {
+        setStatusMessage(
+          `Correct! (${updatedSolved.length}/${levelQuestions.length} done) Click "Next Question" to continue.`
+        )
       }
     } else {
       setAttemptState('wrong')
       setStatusMessage(
-        `Not quite! Correct answer: ${level.question.answer}. Check the checkpoints and try again.`
+        `Not quite! Correct answer: ${activeQuestion.answer}. Check the checkpoints and try again.`
       )
+    }
+  }
+
+  function handleNextQuestion() {
+    if (questionIdx < levelQuestions.length - 1) {
+      const nextQ = questionIdx + 1
+      setQuestionIdx(nextQ)
+      setSelectedOption('')
+      setAttemptState(solvedQuestions.includes(nextQ) ? 'correct' : 'idle')
+      setStatusMessage('')
     }
   }
 
   function handleNextLevel() {
     if (!isNextUnlocked) {
       setAttemptState('wrong')
-      setStatusMessage('Answer the verification question correctly to unlock the next level.')
+      setStatusMessage(
+        'Answer every verification question in this level correctly to unlock the next level.'
+      )
       return
     }
     if (currentIdx < PYTHON_LEVELS.length - 1) {
       const nextIdx = currentIdx + 1
+      resetLevelState(nextIdx < highestUnlocked)
       setCurrentIdx(nextIdx)
-      resetQuizState(nextIdx < highestUnlocked)
     }
   }
 
@@ -269,7 +307,7 @@ export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
       <div className="container">
         <div className="section-head">
           <div>
-            <span className="section-kicker">PYTHON LESSON MODULE · B1</span>
+            <span className="section-kicker">PYTHON LESSON MODULE · CLEAR, SIMPLE ENGLISH</span>
             <h2>{level.title}</h2>
           </div>
 
@@ -331,41 +369,51 @@ export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
             onOpenEditor={onOpenEditor}
           />
 
-          <div className="lesson-block-card">
-            <span className="section-kicker">UNDERSTANDING CHECK</span>
-            <h3>{level.question.prompt}</h3>
+          {activeQuestion && (
+            <div className="lesson-block-card">
+              <div className="challenge-head">
+                <span className="section-kicker">UNDERSTANDING CHECK</span>
+                <span className="challenge-step">
+                  QUESTION {questionIdx + 1} / {levelQuestions.length}
+                </span>
+              </div>
+              <h3>{activeQuestion.prompt}</h3>
 
-            <div className="options-grid">
-              {level.question.options.map((opt, i) => {
-                const isSelected = selectedOption === opt
-                const showCorrect = attemptState === 'correct' && opt === level.question.answer
-                const showWrong =
-                  attemptState === 'wrong' && isSelected && opt !== level.question.answer
+              <div className="options-grid">
+                {activeQuestion.options.map((opt, i) => {
+                  const isSelected = selectedOption === opt
+                  const isSolvedQuestion = solvedQuestions.includes(questionIdx)
+                  const showCorrect =
+                    (attemptState === 'correct' || isSolvedQuestion) &&
+                    opt === activeQuestion.answer
+                  const showWrong =
+                    attemptState === 'wrong' && isSelected && opt !== activeQuestion.answer
 
-                return (
-                  <button
-                    type="button"
-                    key={opt}
-                    className={`option-btn duo-3d ${isSelected ? 'is-selected' : ''} ${
-                      showCorrect ? 'is-correct' : ''
-                    } ${showWrong ? 'is-wrong' : ''}`}
-                    onClick={() => {
-                      setSelectedOption(opt)
-                      if (attemptState === 'wrong') {
-                        setAttemptState('idle')
-                        setStatusMessage('')
-                      }
-                    }}
-                  >
-                    <span className="opt-key">{String.fromCharCode(65 + i)}</span>
-                    <span className="opt-val">{opt}</span>
-                    {showCorrect && <span className="opt-feedback-tag">✓</span>}
-                    {showWrong && <span className="opt-feedback-tag">✕</span>}
-                  </button>
-                )
-              })}
+                  return (
+                    <button
+                      type="button"
+                      key={opt}
+                      className={`option-btn duo-3d ${isSelected ? 'is-selected' : ''} ${
+                        showCorrect ? 'is-correct' : ''
+                      } ${showWrong ? 'is-wrong' : ''}`}
+                      onClick={() => {
+                        setSelectedOption(opt)
+                        if (attemptState === 'wrong') {
+                          setAttemptState('idle')
+                          setStatusMessage('')
+                        }
+                      }}
+                    >
+                      <span className="opt-key">{String.fromCharCode(65 + i)}</span>
+                      <span className="opt-val">{opt}</span>
+                      {showCorrect && <span className="opt-feedback-tag">✓</span>}
+                      {showWrong && <span className="opt-feedback-tag">✕</span>}
+                    </button>
+                  )
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
           <div
             className={`challenge-actions duo-tray ${
@@ -377,7 +425,8 @@ export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
             }`}
           >
             <span className="challenge-notice" aria-live="polite">
-              {statusMessage || 'Pick an answer and hit Check to verify before moving on.'}
+              {statusMessage ||
+                'Pick an answer and hit Check to verify before moving on.'}
             </span>
 
             <div className="pane-actions">
@@ -389,6 +438,17 @@ export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
               >
                 Check Answer
               </button>
+
+              {questionIdx < levelQuestions.length - 1 && (
+                <button
+                  type="button"
+                  className="btn btn-primary duo-3d"
+                  onClick={handleNextQuestion}
+                  disabled={!solvedQuestions.includes(questionIdx)}
+                >
+                  Next Question →
+                </button>
+              )}
 
               {currentIdx < PYTHON_LEVELS.length - 1 && (
                 <button
