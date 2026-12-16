@@ -293,6 +293,68 @@ const PYTHON_LEVELS = [
       },
     ],
   },
+
+
+  {
+    id: 8,
+    levelTag: 'LEVEL 08',
+    title: 'Functions: Reusable Code Blocks (def & return)',
+    summary:
+      'Functions let you package a task under a clear name so you can reuse it anywhere without repeating yourself—taking inputs through parameters and sending results back with return.',
+    sections: [
+      {
+        heading: 'Defining & Calling a Function',
+        body: 'Start a function with the def keyword, a descriptive name, parentheses (), and a colon :. Everything indented inside belongs to that function. Code inside a function does not run until you call it by name, like order_burger().',
+      },
+      {
+        heading: 'Parameters, Arguments & Default Values',
+        body: 'Parameters are placeholders listed inside the function parentheses, while arguments are the real values you pass in when calling it. You can also give parameters default values—like size="medium"—so callers only override them when needed.',
+      },
+      {
+        heading: 'Sending Results Back with return',
+        body: 'While print() only displays text on the screen, return sends a real value back to wherever the function was called so you can store it in a variable or use it in math. As soon as Python hits return, the function finishes.',
+      },
+    ],
+    checkpoints: [
+      'Use def function_name(): to define a reusable block of code, then call it with function_name().',
+      'Parameters accept input values, and default values make arguments optional.',
+      'Use return to send a computed result back to the caller; print() only shows output in the console.',
+    ],
+    code: `# Level 08: Burger combo calculator\ndef calculate_total(price, qty=1, tax_rate=0.08):\n    subtotal = price * qty\n    total = subtotal + (subtotal * tax_rate)\n    return round(total, 2)\n\nmeal_one = calculate_total(8.50, 2)\nmeal_two = calculate_total(12.00)\n\nprint(f"Two burgers total: \${meal_one}")\nprint(f"Single special total: \${meal_two}")`,
+    tryTask: 'Call calculate_total with your own price and qty, then click "Open in Editor" to see the returned total.',
+    questions: [
+      {
+        prompt: 'What is the main difference between print() and return inside a Python function?',
+        options: [
+          'print() stops the function immediately, while return keeps looping',
+          'print() displays text on screen, while return sends a usable value back to the caller',
+          'return only works with strings, while print() only works with numbers',
+          'There is no difference; they are interchangeable',
+        ],
+        answer: 'print() displays text on screen, while return sends a usable value back to the caller',
+      },
+      {
+        prompt: 'When does the code inside a def function actually execute?',
+        options: [
+          'Immediately when Python reads the def line',
+          'Only when the function is called using its name and parentheses',
+          'Automatically at the very end of the file',
+          'Only inside an if statement',
+        ],
+        answer: 'Only when the function is called using its name and parentheses',
+      },
+      {
+        prompt: 'Given def greet(name, greeting="Hello"):, what happens if you call greet("Sam")?',
+        options: [
+          'Python raises a TypeError for missing arguments',
+          'greeting uses its default value "Hello"',
+          'Both name and greeting become "Sam"',
+          'The function returns None without running',
+        ],
+        answer: 'greeting uses its default value "Hello"',
+      },
+    ],
+  },
 ]
 
 function getLevelQuestions(level) {
