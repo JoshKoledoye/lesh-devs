@@ -581,6 +581,69 @@ const PYTHON_LEVELS = [
     ],
   },
 
+
+  {
+    id: 13,
+    levelTag: 'BONUS LEVEL',
+    title: "What's next?",
+    summary:
+      'You now have the core Python building blocks down—variables, decisions, loops, strings, collections, functions, dictionaries, error handling, files, and modules. Next comes picking a direction that excites you and building real projects.',
+    vectorDiagram: 'whats-next',
+    sections: [
+      {
+        heading: 'AI/ML, Data Science & Quantum Computing',
+        body: 'If you love patterns, predictions, and big questions, Python is the launchpad for AI and Machine Learning (with tools like NumPy, Pandas, scikit-learn, and PyTorch), Data Science and analytics, and even Quantum Computing (using Python-based frameworks like Qiskit or Cirq to experiment with quantum circuits). Start with clean data and small models before chasing huge systems.',
+      },
+      {
+        heading: 'Backend, APIs, App Development & FinTech',
+        body: 'If you like building software that powers real products, look into Backend and API building (with frameworks like FastAPI, Flask, or Django), App Development (desktop tools, mobile backends, or cross-platform apps), and FinTech—where Python helps build payment workflows, ledger checks, fraud detection, and automated financial tools where accuracy and security matter.',
+      },
+      {
+        heading: 'DevOps, Cybersecurity & Anything Else You Love',
+        body: 'If you enjoy automation, infrastructure, or defending systems, DevOps uses Python to automate deployments, cloud scripts, and monitoring, while Cybersecurity uses Python for log analysis, scripting checks, automation, and security tooling. You can also explore game dev, robotics, web scraping, or creative coding—the best rule is to pick one topic, build a small project, and learn by fixing real bugs.',
+      },
+    ],
+    checkpoints: [
+      'Your core Python fundamentals transfer to every path—pick one exciting area first instead of trying to learn ten at once.',
+      'Build small, real projects (like an API, a data tracker, a security script, or a mini tool) to turn syntax into real skill.',
+      'Stay curious: whether it is AI/ML, FinTech, DevOps, cybersecurity, quantum computing, or creative tech, consistency beats rushing.',
+    ],
+    code: `# Bonus Level: Pick your next adventure\npath_options = {\n    "1": ("AI / ML & Data Science", "Explore Pandas, scikit-learn, and PyTorch on real datasets."),\n    "2": ("Backend & APIs", "Build fast web endpoints and databases with FastAPI or Django."),\n    "3": ("FinTech & App Dev", "Create reliable payment logic, calculators, and user apps."),\n    "4": ("DevOps & Cybersecurity", "Automate workflows, inspect logs, and write security scripts."),\n    "5": ("Quantum & Wildcards", "Try quantum SDKs, games, automation, or whatever sparks you."),\n}\n\nchosen_path = "2"\ntrack_name, next_step = path_options[chosen_path]\n\nprint(f"Chosen Track: {track_name}")\nprint(f"First Move: {next_step}")\nprint("Rule of thumb: Build one small project every week!")`,
+    tryTask: 'Change chosen_path to "1", "3", "4", or "5" (or add your own custom track!) and run it in the editor.',
+    questions: [
+      {
+        prompt: 'After finishing core Python basics, what is one of the best ways to grow your skills?',
+        options: [
+          'Pick one area that interests you and build small, practical projects using relevant libraries or tools',
+          'Memorize every single module in existence before writing any more code',
+          'Stop using functions and files so programs stay simple',
+          'Only copy code without ever reading errors or testing changes',
+        ],
+        answer: 'Pick one area that interests you and build small, practical projects using relevant libraries or tools',
+      },
+      {
+        prompt: 'Which path focuses on building server routes, endpoints, and data connections for apps?',
+        options: [
+          'Backend and API building',
+          'Only changing CSS colors',
+          'Avoiding all external libraries',
+          'Disabling error handling',
+        ],
+        answer: 'Backend and API building',
+      },
+      {
+        prompt: 'Where does Python fit into fields like DevOps, FinTech, AI/ML, and Cybersecurity?',
+        options: [
+          'It is only used for basic calculator demos and cannot scale',
+          'It serves as a practical, readable language for automation, data work, APIs, scripting, and tooling across many industries',
+          'It replaces all databases and networks automatically',
+          'It can only run inside a single static text file',
+        ],
+        answer: 'It serves as a practical, readable language for automation, data work, APIs, scripting, and tooling across many industries',
+      },
+    ],
+  },
+
 ]
 
 function getLevelQuestions(level) {
