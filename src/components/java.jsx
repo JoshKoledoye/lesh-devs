@@ -449,6 +449,52 @@ const JAVA_LEVELS = [
       },
     ],
   },
+
+ {
+    id: 9,
+    levelTag: 'LEVEL 09',
+    title: 'ArrayList: Lists That Grow and Shrink',
+    summary:
+      'Normal arrays have a locked size. An ArrayList is like a stretchable backpack—you can add items, remove them, and check how many are inside without picking a fixed count up front.',
+    sections: [
+      {
+        heading: 'Why ArrayList Beats Fixed Arrays for Lists',
+        body: 'In Level 06, an array like String[] tasks = new String[3]; could never hold a fourth task. Import java.util.ArrayList, and you can call .add("Study") whenever you want, .remove(0) to drop an item, and .size() to see how many items are in the list.',
+      },
+      {
+        heading: 'Angle Brackets (< >) & Wrapper Types',
+        body: 'ArrayList uses angle brackets to say what kind of items it holds, like ArrayList<String> names = new ArrayList<>();. Because lists store objects rather than raw primitives, use wrapper classes for numbers: Integer for int, Double for double, and Boolean for boolean.',
+      },
+      {
+        heading: 'Reading & Looping Safely',
+        body: 'Use .get(index) to read an item (still starting at 0!) and .set(index, value) to swap one out. A for-each loop like for (String item : tasks) reads every item cleanly without needing index math.',
+      },
+    ],
+    checkpoints: [
+      'Import java.util.ArrayList and use .add(), .get(), .remove(), and .size().',
+      'Use wrapper types like Integer and Double inside ArrayList<...> instead of int or double.',
+      'ArrayList grows automatically, so you do not have to guess the final count ahead of time.',
+    ],
+    code: `// Level 09: To-do list with ArrayList\nimport java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> tasks = new ArrayList<>();\n        tasks.add("Read chapter 9");\n        tasks.add("Finish Java lab");\n        tasks.add("Push to GitHub");\n\n        tasks.remove(0);\n        System.out.println("Remaining tasks: " + tasks.size());\n\n        for (String task : tasks) {\n            System.out.println("- " + task);\n        }\n    }\n}`,
+    tryTask: 'Add one more task with tasks.add(...), print tasks.get(0), and see how tasks.size() updates.',
+    questions: [
+      {
+        prompt: 'Which method adds a new item to the end of an ArrayList?',
+        options: ['.push()', '.add()', '.append()', '.insertEnd()'],
+        answer: '.add()',
+      },
+      {
+        prompt: 'Which type should you use for an ArrayList of whole numbers?',
+        options: ['ArrayList<int>', 'ArrayList<Integer>', 'ArrayList<number>', 'ArrayList<char>'],
+        answer: 'ArrayList<Integer>',
+      },
+      {
+        prompt: 'How do you check how many items are currently inside an ArrayList named list?',
+        options: ['list.length', 'list.size()', 'list.count()', 'list.capacity'],
+        answer: 'list.size()',
+      },
+    ],
+  },
  
 ]
 
