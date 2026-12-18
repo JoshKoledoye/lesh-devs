@@ -235,6 +235,62 @@ const JAVA_LEVELS = [
       },
     ],
   },
+
+ {
+    id: 5,
+    levelTag: 'LEVEL 05',
+    title: 'Methods: Reusable Mini-Programs',
+    summary:
+      'Think of a method like a saved button on a coffee machine—you write the steps once, give it a clear name, and press it whenever you need that job done.',
+    sections: [
+      {
+        heading: 'What Is a Method?',
+        body: 'Instead of putting every single line of code inside main, you can split big jobs into smaller, named blocks called methods. A method sits inside your class and only runs when you call it by name, like greetUser();.',
+      },
+      {
+        heading: 'Inputs (Parameters) & Outputs (return)',
+        body: 'Parameters are the ingredients you hand to a method inside ( ), like String name or int score. If the method just does something (like printing text), its return type is void. If it hands back an answer (like a total price), you write the answer type (like int or double) and use the return keyword.',
+      },
+      {
+        heading: 'Why Use static for Now?',
+        body: 'Since main is marked static, any helper method you call straight from main also needs static in front of it for now. Don’t worry—once we reach classes and objects, you will see when you can drop static.',
+      },
+    ],
+    checkpoints: [
+      'A method groups reusable steps under one clear name so you stop copying and pasting code.',
+      'Use void when a method does not send back a value; use a type (like int) + return when it does.',
+      'Parameters go inside ( ) and act like labeled inputs passed into the method.',
+    ],
+    code: `// Level 05: Friendly helper methods\npublic class Main {\n    static void sayHello(String name) {\n        System.out.println("Hey, " + name + "! Welcome back.");\n    }\n\n    static int addBonus(int score, int bonus) {\n        return score + bonus;\n    }\n\n    public static void main(String[] args) {\n        sayHello("Alex");\n        int finalScore = addBonus(80, 15);\n        System.out.println("Final score: " + finalScore);\n    }\n}`,
+    tryTask: 'Call sayHello with your own name and change addBonus(80, 15) to add a bigger bonus, then trace what prints.',
+    questions: [
+      {
+        prompt: 'What return type do you use when a method only prints a message and sends no value back?',
+        options: ['int', 'void', 'String', 'return'],
+        answer: 'void',
+      },
+      {
+        prompt: 'What is a parameter in a Java method?',
+        options: [
+          'A loop that runs forever',
+          'An input value placed inside ( ) so the method can use it',
+          'A special semicolon at the end of a class',
+          'A comment that Java ignores',
+        ],
+        answer: 'An input value placed inside ( ) so the method can use it',
+      },
+      {
+        prompt: 'What does the return keyword do inside a method?',
+        options: [
+          'Deletes the method after it runs',
+          'Sends a value back to the code that called the method',
+          'Restarts the whole program from line 1',
+          'Turns a number into a String automatically',
+        ],
+        answer: 'Sends a value back to the code that called the method',
+      },
+    ],
+  },
 ]
 
 function getLevelQuestions(level) {
