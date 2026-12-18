@@ -658,9 +658,20 @@ function getLevelQuestions(level) {
   return level.question ? [level.question] : []
 }
 
-export default function PythonTrack({ onOpenEditor, onCompleteLevel }) {
-  const [currentIdx, setCurrentIdx] = useState(0)
-  const [highestUnlocked, setHighestUnlocked] = useState(0)
+function getHighestUnlockedIndex(completedLevels) {
+  const completedIds = new Set(completedLevels)
+  let index = 0
+  while (index < PYTHON_LEVELS.length - 1 && completedIds.has(PYTHON_LEVELS[index].id)) {
+    index += 1
+  }
+  return index
+}
+
+export default function PythonTrack({ onOpenEditor, onCompleteLevel, completedLevels = [] }) {
+  const [currentIdx, setCurrentIdx] = useState(() => getHighestUnlockedIndex(completedLevels))
+  const [highestUnlocked, setHighestUnlocked] = useState(() =>
+    getHighestUnlockedIndex(completedLevels)
+  )
   const [questionIdx, setQuestionIdx] = useState(0)
   const [solvedQuestions, setSolvedQuestions] = useState([])
   const [selectedOption, setSelectedOption] = useState('')

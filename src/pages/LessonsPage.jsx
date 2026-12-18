@@ -39,11 +39,13 @@ export default function LessonsPage({
         <PythonTrack
           onOpenEditor={onOpenEditor}
           onCompleteLevel={onCompleteLevel}
+          completedLevels={completedPythonLevels}
         />
       ) : activeLanguage === 'Java' ? (
         <JavaTrack
           onOpenEditor={onOpenEditor}
           onCompleteLevel={onCompleteLevel}
+          completedLevels={completedJavaLevels}
         />
       ) : (
         <section className="section">

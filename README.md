@@ -16,4 +16,4 @@ LeshDevs is a student-first platform for learning programming foundations and pu
 - `npm run dev`
 - `npm run build`
 
-This frontend demo stores points locally in the browser. Shared accounts, synced progress, and a live multiplayer leaderboard need a backend and are not part of this app yet.
+This frontend demo stores completed Python and Java lesson levels locally in the browser. Lesson progress resumes at the next unlocked level when you return using the same browser and device. Shared accounts, cross-device synced progress, and a live multiplayer leaderboard need a backend and are not part of this app yet.

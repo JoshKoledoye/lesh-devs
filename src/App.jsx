@@ -12,6 +12,28 @@ import LessonsPage from './pages/LessonsPage'
 
 const FOUNDATION_SNIPPET = `# LeshDevs Core Foundations\ndef build_foundation(student):\n    stack = ["Python", "Java", "HTML", "CSS", "JavaScript", "C"]\n    for lang in stack:\n        student.practice(lang)\n    return "Ready for clear, simple English lessons."`
 
+const PROGRESS_STORAGE_KEY = 'leshdevs-progress-v1'
+const EMPTY_COMPLETED_LEVELS = { Python: [], Java: [] }
+
+function loadCompletedLevels() {
+  try {
+    const savedProgress = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || 'null')
+    if (!savedProgress || typeof savedProgress !== 'object') return EMPTY_COMPLETED_LEVELS
+
+    return {
+      Python: Array.isArray(savedProgress.Python)
+        ? savedProgress.Python.filter((levelId) => Number.isInteger(levelId) && levelId > 0)
+        : [],
+      Java: Array.isArray(savedProgress.Java)
+        ? savedProgress.Java.filter((levelId) => Number.isInteger(levelId) && levelId > 0)
+        : [],
+    }
+  } catch (error) {
+    console.error('Unable to load saved lesson progress.', error)
+    return EMPTY_COMPLETED_LEVELS
+  }
+}
+
 const languages = [
   {
     name: 'Python',
@@ -200,10 +222,7 @@ export default function App() {
   const [notice, setNotice] = useState('')
   const [isEditorOpen, setIsEditorOpen] = useState(false)
   const [editorSnippet, setEditorSnippet] = useState('')
-  const [completedLevels, setCompletedLevels] = useState({
-    Python: [],
-    Java: [],
-  })
+  const [completedLevels, setCompletedLevels] = useState(loadCompletedLevels)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -213,6 +232,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('leshdevs-lang', activeLanguage)
   }, [activeLanguage])
+
+  useEffect(() => {
+    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(completedLevels))
+  }, [completedLevels])
 
   const challenge = challenges[challengeIndex]
   const currentLanguage =
