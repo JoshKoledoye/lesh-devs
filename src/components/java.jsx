@@ -495,6 +495,57 @@ const JAVA_LEVELS = [
       },
     ],
   },
+
+ {
+    id: 10,
+    levelTag: 'LEVEL 10',
+    title: 'HashMap: Looking Up Values by Name or Key',
+    summary:
+      'An ArrayList finds items by position (0, 1, 2). A HashMap lets you look things up by a label—like a student ID, username, or setting name—in one step.',
+    sections: [
+      {
+        heading: 'Keys and Values (Like a Phonebook)',
+        body: 'Import java.util.HashMap and pick two types inside < >: a key type and a value type, like HashMap<String, Integer> scores = new HashMap<>();. Each entry pairs a unique key (like "Maya") with a value (like 95).',
+      },
+      {
+        heading: 'Essential HashMap Methods',
+        body: 'Use .put(key, value) to add or replace an entry, .get(key) to read a value, .containsKey(key) to check if a label exists before grabbing it, and .remove(key) to delete one.',
+      },
+      {
+        heading: 'Missing Keys Return null',
+        body: 'Unlike an array that crashes on a bad index, scores.get("Zoe") returns null if "Zoe" is not in the map. Checking .containsKey(...) or using .getOrDefault("Zoe", 0) keeps your program safe from NullPointerException.',
+      },
+    ],
+    checkpoints: [
+      'HashMap<K, V> maps keys to values—put() saves/updates, get() reads, and containsKey() checks first.',
+      'Keys are unique in a HashMap; calling put() on an existing key overwrites its old value.',
+      'Use getOrDefault(key, fallback) when you want a safe default instead of null.',
+    ],
+    code: `// Level 10: Course grades with HashMap\nimport java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> grades = new HashMap<>();\n        grades.put("Maya", 94);\n        grades.put("Leo", 87);\n        grades.put("Maya", 96); // updates Maya's grade\n\n        System.out.println("Maya: " + grades.get("Maya"));\n        System.out.println("Nora: " + grades.getOrDefault("Nora", 0));\n        System.out.println("Has Leo? " + grades.containsKey("Leo"));\n    }\n}`,
+    tryTask: 'Add a new student with grades.put(...), test grades.remove("Leo"), and check grades.size().',
+    questions: [
+      {
+        prompt: 'What happens if you call put("Maya", 96) when "Maya" already exists in a HashMap?',
+        options: [
+          'It replaces Maya’s old value with 96',
+          'It throws a compile error because keys cannot be reused',
+          'It clears the entire HashMap',
+          'It turns the HashMap into an int array',
+        ],
+        answer: 'It replaces Maya’s old value with 96',
+      },
+      {
+        prompt: 'Which method safely returns a fallback value instead of null when a key is missing?',
+        options: ['.getOrDefault()', '.putIfAbsent()', '.keySet()', '.clear()'],
+        answer: '.getOrDefault()',
+      },
+      {
+        prompt: 'Which method checks whether a specific key is present in a HashMap?',
+        options: ['.hasKey()', '.containsKey()', '.includesKey()', '.findKey()'],
+        answer: '.containsKey()',
+      },
+    ],
+  },
  
 ]
 
