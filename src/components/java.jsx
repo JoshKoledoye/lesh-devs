@@ -291,6 +291,52 @@ const JAVA_LEVELS = [
       },
     ],
   },
+
+ {
+    id: 6,
+    levelTag: 'LEVEL 06',
+    title: 'Arrays & Scanner: Lists of Data + User Input',
+    summary:
+      'Arrays let you keep a row of values in one variable, and Scanner lets your Java program read what the user types—two staples you will use in almost every intro lab.',
+    sections: [
+      {
+        heading: 'Arrays: Fixed-Size Rows of Values',
+        body: 'Instead of making five separate variables like grade1, grade2, grade3, an array holds them together in numbered slots starting at 0. In Java, the size is fixed when you create it—for example, int[] scores = new int[3]; or String[] snacks = {"chips", "fruit", "soda"};.',
+      },
+      {
+        heading: 'Reading & Looping Through an Array',
+        body: 'Grab an item with scores[0], update it with scores[1] = 95;, and check how many slots exist using scores.length (notice there are no parentheses on .length for arrays). A for loop or enhanced for-each loop (for (String s : snacks)) makes printing easy.',
+      },
+      {
+        heading: 'Reading Keyboard Input with Scanner',
+        body: 'Import java.util.Scanner and create Scanner input = new Scanner(System.in);. Use input.nextLine() for a line of text, input.nextInt() for a whole number, and close it when you are done with input.close(); so your IDE stops warning you.',
+      },
+    ],
+    checkpoints: [
+      'Array indexes start at 0, and scores.length gives the total number of slots.',
+      'Java arrays keep a fixed size once created—if you go past the last index, you get ArrayIndexOutOfBoundsException.',
+      'Scanner reads user input from System.in using methods like nextLine() and nextInt().',
+    ],
+    code: `// Level 06: Arrays + Scanner input\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] subjects = {"Math", "Java", "Physics"};\n        int[] scores = {88, 94, 81};\n\n        for (int i = 0; i < subjects.length; i++) {\n            System.out.println(subjects[i] + ": " + scores[i]);\n        }\n\n        Scanner input = new Scanner(System.in);\n        System.out.print("Enter your next lab score: ");\n        if (input.hasNextInt()) {\n            int nextScore = input.nextInt();\n            System.out.println("Recorded: " + nextScore);\n        }\n        input.close();\n    }\n}`,
+    tryTask: 'Add a fourth item to subjects and scores, and check what happens if a loop tries to read subjects[4].',
+    questions: [
+      {
+        prompt: 'If String[] pets = {"Cat", "Dog", "Bird"};, what is pets[1]?',
+        options: ['"Cat"', '"Dog"', '"Bird"', '3'],
+        answer: '"Dog"',
+      },
+      {
+        prompt: 'How do you check the number of slots in a Java array named scores?',
+        options: ['scores.length', 'scores.size()', 'length(scores)', 'scores.count'],
+        answer: 'scores.length',
+      },
+      {
+        prompt: 'Which import is needed to read keyboard input with Scanner?',
+        options: ['import java.util.Scanner;', 'import java.io.Input;', 'import java.lang.Read;', 'import java.net.Scanner;'],
+        answer: 'import java.util.Scanner;',
+      },
+    ],
+  },
 ]
 
 function getLevelQuestions(level) {
