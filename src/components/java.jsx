@@ -337,6 +337,58 @@ const JAVA_LEVELS = [
       },
     ],
   },
+
+ {
+    id: 7,
+    levelTag: 'LEVEL 07',
+    title: 'Strings: Cleaning, Checking & Combining Text',
+    summary:
+      'Strings are everywhere in intro labs—names, menus, passwords, and commands. Knowing a few built-in methods saves you from writing messy loops just to format text.',
+    sections: [
+      {
+        heading: 'Strings Are Objects (Not Primitives)',
+        body: 'Even though String looks as simple as int, it is actually an object with built-in helpers. Call .length() (with parentheses!) to count characters, .toLowerCase() and .toUpperCase() to normalize casing, and .trim() to chop off extra spaces at the ends.',
+      },
+      {
+        heading: 'Searching & Slicing Text',
+        body: 'Use .contains("java") to check if a phrase is inside a string, .startsWith(...) or .endsWith(...) for prefixes and suffixes, and .substring(start, end) to grab a slice—starting at start and stopping right before end.',
+      },
+      {
+        heading: 'Remember: Strings Do Not Change In Place',
+        body: 'In Java, Strings are immutable. Calling word.trim() or word.replace("a", "b") does not edit the original variable—it hands back a new String, so save it (like String clean = word.trim();) if you want to keep it.',
+      },
+    ],
+    checkpoints: [
+      'Use .length() on a String (with parentheses) and .equals() when comparing two Strings.',
+      'String methods like .trim(), .toLowerCase(), and .substring() return a new String instead of mutating the original.',
+      '.contains() and .replace() are great for handling messy user input in labs.',
+    ],
+    code: `// Level 07: Cleaning up a student login\npublic class Main {\n    public static void main(String[] args) {\n        String rawEmail = "  Maya.Lin@School.EDU  ";\n        String cleanEmail = rawEmail.trim().toLowerCase();\n        String domain = cleanEmail.substring(cleanEmail.indexOf("@") + 1);\n\n        System.out.println("Cleaned: " + cleanEmail);\n        System.out.println("Domain: " + domain);\n        System.out.println("Is school email? " + cleanEmail.endsWith(".edu"));\n    }\n}`,
+    tryTask: 'Change rawEmail to include extra spaces and test .replace(".edu", ".org") in the editor.',
+    questions: [
+      {
+        prompt: 'What happens if you call rawEmail.toLowerCase() and do not store the return value?',
+        options: [
+          'rawEmail stays unchanged because Strings in Java are immutable',
+          'rawEmail is permanently deleted from memory',
+          'Java throws a compile error',
+          'All spaces inside the string turn into commas',
+        ],
+        answer: 'rawEmail stays unchanged because Strings in Java are immutable',
+      },
+      {
+        prompt: 'How do you check the number of characters in a String named username?',
+        options: ['username.length()', 'username.length', 'length(username)', 'username.size'],
+        answer: 'username.length()',
+      },
+      {
+        prompt: 'Which method checks whether a String contains a smaller piece of text?',
+        options: ['.contains()', '.has()', '.includes()', '.match()'],
+        answer: '.contains()',
+      },
+    ],
+  },
+ 
 ]
 
 function getLevelQuestions(level) {
