@@ -388,6 +388,67 @@ const JAVA_LEVELS = [
       },
     ],
   },
+
+ {
+    id: 8,
+    levelTag: 'LEVEL 08',
+    title: 'Classes & Objects: Cookie Cutters and Cookies',
+    summary:
+      'A class is like a cookie cutter (the shape). An object is a real cookie you make with it. Each cookie can have its own toppings.',
+    sections: [
+      {
+        heading: 'Cookie Cutter = Class, Cookie = Object',
+        body: 'A class holds the rules for a thing—like what it has (name, credits) and what it can do (printSummary). When you write new Student("Maya", 12), Java bakes one real student with those values.',
+      },
+      {
+        heading: 'Starting Setup (Constructor) & "this"',
+        body: 'A constructor is a setup block with the same name as the class. It runs the moment you make a new object. "this.name" means "this exact cookie’s name," not some other name.',
+      },
+      {
+        heading: 'Hiding Buttons So Nothing Breaks',
+        body: 'Putting "private" in front of a variable locks it inside the class. Then you give people safe buttons (methods) like addCredits() so nobody can type a bad number like -999 by mistake.',
+      },
+    ],
+    checkpoints: [
+      'Class = shape/blueprint. Object = real thing made with "new".',
+      'The constructor sets up starting values; "this" points to the current object.',
+      '"private" hides raw data; methods control how it changes.',
+    ],
+    code: `// Level 08: Student cookie cutter\nclass Student {\n    private String name;\n    private int credits;\n\n    Student(String name, int credits) {\n        this.name = name;\n        this.credits = credits;\n    }\n\n    void addCredits(int amount) {\n        if (amount > 0) {\n            credits += amount;\n        }\n    }\n\n    void printSummary() {\n        System.out.println(name + " has " + credits + " credits.");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Student s1 = new Student("Maya", 12);\n        s1.addCredits(4);\n        s1.printSummary();\n    }\n}`,
+    tryTask: 'Make a second student (Student s2 = new Student("Leo", 6);) and call s2.printSummary();.',
+    questions: [
+      {
+        prompt: 'In plain words, what is a class?',
+        options: [
+          'A blueprint or cookie cutter for making objects',
+          'A loop that never stops',
+          'A file saved on Wi-Fi',
+          'A type of semicolon',
+        ],
+        answer: 'A blueprint or cookie cutter for making objects',
+      },
+      {
+        prompt: 'What does "this.name" point to?',
+        options: [
+          'This exact object’s own name',
+          'The computer’s wallpaper',
+          'The last line of the file',
+          'A math formula',
+        ],
+        answer: 'This exact object’s own name',
+      },
+      {
+        prompt: 'Why do we use "private" on fields?',
+        options: [
+          'To stop accidental edits and force safe updates through methods',
+          'To make text blink',
+          'To skip saving the file',
+          'To turn ints into pictures',
+        ],
+        answer: 'To stop accidental edits and force safe updates through methods',
+      },
+    ],
+  },
  
 ]
 
