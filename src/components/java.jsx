@@ -546,6 +546,192 @@ const JAVA_LEVELS = [
       },
     ],
   },
+
+ {
+    id: 11,
+    levelTag: 'LEVEL 11',
+    title: 'Exceptions & try/catch: Catching Crashes Before They Happen',
+    summary:
+      'Programs fail for normal reasons—bad user input, dividing by zero, or a missing file. try/catch lets your Java code handle the hiccup gracefully instead of blowing up.',
+    sections: [
+      {
+        heading: 'What Is an Exception?',
+        body: 'An exception is a runtime signal that something went wrong while your program was running—like ArithmeticException (dividing by zero), NumberFormatException (turning "abc" into an int), or NullPointerException (using a null object).',
+      },
+      {
+        heading: 'How try, catch, and finally Work',
+        body: 'Put risky lines inside a try { ... } block. If Java throws an exception, it jumps straight to a matching catch (ExceptionType e) { ... } block to recover. An optional finally { ... } block runs whether an error happened or not—great for cleanup.',
+      },
+      {
+        heading: 'Checked vs. Unchecked (Intro Rule of Thumb)',
+        body: 'Some Java APIs (like file reading) force you to handle or declare checked exceptions before the code compiles. Runtime exceptions (like bad indexes or division by zero) are unchecked, so catching them is optional unless you want safer UX.',
+      },
+    ],
+    checkpoints: [
+      'try wraps code that might fail; catch handles specific error types without crashing the whole app.',
+      'Catch more specific exceptions before broad ones (like Exception) so messages stay useful.',
+      'finally runs at the end for cleanup, whether an exception occurred or not.',
+    ],
+    code: `// Level 11: Safe division with try / catch / finally\npublic class Main {\n    static int safeDivide(int total, int parts) {\n        try {\n            return total / parts;\n        } catch (ArithmeticException e) {\n            System.out.println("Cannot divide by zero—returning 0.");\n            return 0;\n        } finally {\n            System.out.println("Division check finished.");\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println("10 / 2 = " + safeDivide(10, 2));\n        System.out.println("10 / 0 = " + safeDivide(10, 0));\n    }\n}`,
+    tryTask: 'Test Integer.parseInt("42x") inside a try/catch block and catch NumberFormatException.',
+    questions: [
+      {
+        prompt: 'Which block runs whether an exception is thrown or not?',
+        options: ['try', 'catch', 'finally', 'throw'],
+        answer: 'finally',
+      },
+      {
+        prompt: 'Which exception is thrown when you divide an integer by zero in Java?',
+        options: [
+          'ArithmeticException',
+          'FileNotFoundException',
+          'ArrayIndexOutOfBoundsException',
+          'ClassCastException',
+        ],
+        answer: 'ArithmeticException',
+      },
+      {
+        prompt: 'What happens if an exception occurs on line 2 of a try block?',
+        options: [
+          'Java skips the remaining lines in try and jumps to a matching catch block',
+          'Java ignores the error and keeps running line 3',
+          'The computer restarts automatically',
+          'finally is skipped completely',
+        ],
+        answer: 'Java skips the remaining lines in try and jumps to a matching catch block',
+      },
+    ],
+  },
+
+ {
+    id: 12,
+    levelTag: 'LEVEL 12',
+    title: 'Polymorphism: One Command, Many Behaviors',
+    summary:
+      'Polymorphism literally means "many forms." In Java, it lets you write one clean piece of code—like calling pay(25) or speak()—and have different classes react in their own way at runtime.',
+    sections: [
+      {
+        heading: 'Inheritance (extends) & Interfaces (implements)',
+        body: 'Inheritance lets a child class reuse fields and methods from a parent class using extends (for example, CreditCard extends PaymentMethod). An interface (like Payable) is a contract: it lists method names that any class using implements Payable promises to provide.',
+      },
+      {
+        heading: 'Method Overriding (Runtime Polymorphism)',
+        body: 'When a child class replaces a parent method with its own version—marked with @Override—Java decides which version runs based on the real object in memory, not just the variable’s declared type. That is called dynamic dispatch.',
+      },
+      {
+        heading: 'Why Polymorphism Is So Useful in Courses & Real Apps',
+        body: 'Suppose you have an ArrayList<PaymentMethod> holding a Card, a CashWallet, and a CampusPass. You can loop through all of them and call method.pay(12.50) without writing a giant if/else chain for every payment type. Adding a new payment class later does not force you to rewrite the checkout loop.',
+      },
+      {
+        heading: 'Bonus Check: Overloading vs. Overriding',
+        body: 'Do not mix up the two! Overloading happens in the same class when two methods share a name but have different parameters (like print(int x) vs. print(String s)). Overriding happens when a subclass redefines an inherited method with the same signature.',
+      },
+    ],
+    checkpoints: [
+      'extends shares parent code; implements fulfills an interface contract.',
+      '@Override lets a subclass supply its own behavior, chosen at runtime by the actual object.',
+      'Polymorphism lets lists and methods work on a shared parent/interface type without brittle if/else chains.',
+    ],
+    code: `// Level 12: Polymorphism with a shared PaymentMethod type\nimport java.util.ArrayList;\n\nabstract class PaymentMethod {\n    abstract void pay(double amount);\n}\n\nclass CardPayment extends PaymentMethod {\n    @Override\n    void pay(double amount) {\n        System.out.println("Charged $" + amount + " via card network.");\n    }\n}\n\nclass CampusPassPayment extends PaymentMethod {\n    @Override\n    void pay(double amount) {\n        System.out.println("Deducted $" + amount + " from student meal pass.");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<PaymentMethod> checkoutQueue = new ArrayList<>();\n        checkoutQueue.add(new CardPayment());\n        checkoutQueue.add(new CampusPassPayment());\n\n        for (PaymentMethod method : checkoutQueue) {\n            method.pay(14.50); // picks the right pay() at runtime\n        }\n    }\n}`,
+    tryTask: 'Add a CashPayment class extending PaymentMethod, add it to checkoutQueue, and trace the output.',
+    questions: [
+      {
+        prompt: 'In the example, why does method.pay(14.50) print different messages inside the loop?',
+        options: [
+          'Runtime polymorphism picks the @Override method of the actual object in the list',
+          'ArrayList automatically renames every class to CardPayment',
+          'Java skips abstract classes during compilation',
+          'The loop reverses the order of methods alphabetically',
+        ],
+        answer: 'Runtime polymorphism picks the @Override method of the actual object in the list',
+      },
+      {
+        prompt: 'What is the difference between method overloading and method overriding?',
+        options: [
+          'Overloading uses same name + different parameters; overriding redefines an inherited method in a subclass',
+          'Overloading only works with interfaces; overriding only works with int',
+          'There is no difference; both require the exact same class',
+          'Overriding deletes the parent class from the project',
+        ],
+        answer: 'Overloading uses same name + different parameters; overriding redefines an inherited method in a subclass',
+      },
+      {
+        prompt: 'What main problem does polymorphism solve in a checkout loop?',
+        options: [
+          'It avoids writing endless if/else type checks whenever new payment types are added',
+          'It removes the need for semicolons in Java',
+          'It converts all double values into String objects',
+          'It disables garbage collection on lists',
+        ],
+        answer: 'It avoids writing endless if/else type checks whenever new payment types are added',
+      },
+    ],
+  },
+
+ {
+    id: 13,
+    levelTag: 'BONUS',
+    title: 'Where Java Lives in the Real World: From Trading Desks to Minecraft',
+    summary:
+      'Once you know types, loops, methods, collections, exceptions, and polymorphism, you already recognize the building blocks behind almost every major Java system.',
+    sections: [
+      {
+        heading: 'Backend, Cloud APIs, Core Banking & Trading',
+        body: 'Enterprise backends and cloud-native microservices (often using Spring Boot) rely on strong types, clean interfaces, and predictable memory behavior. Core banking systems and payment gateways prize strict decimal/transaction safety and auditability, while high-frequency trading teams obsess over JVM warm-up, low-latency garbage collection, and avoiding accidental object allocations.',
+      },
+      {
+        heading: 'Big Data, Streaming, Search & Enterprise AI',
+        body: 'Distributed engines like Hadoop, Spark, and Flink process massive datasets across clusters, while Kafka streams events and Elasticsearch indexes search data. On the AI side, Java apps increasingly plug into models through Spring AI, SDK clients, and ONNX Runtime so existing business services can add inference without a full rewrite.',
+      },
+      {
+        heading: 'Mobile, Smart Cards, IoT & Developer Tools',
+        body: 'Android apps historically built on Java (and still share core JVM/ART concepts), while Java Card powers SIM cards, smart cards, and embedded/IoT security applets where memory is tiny. Even the tools you write code in—like IntelliJ IDEA—are heavily JVM-powered.',
+      },
+      {
+        heading: 'Gaming & Cybersecurity',
+        body: 'Minecraft: Java Edition shows how a single JVM codebase can support mods, servers, and decades of updates. In cybersecurity, Java’s bytecode verifier, sandboxing model, dependency supply chains, and deserialization/auth bugs make it a classic real-world target and defense platform.',
+      },
+    ],
+    checkpoints: [
+      'Different industries tune different JVM trade-offs: safety and transactions in banking, throughput in big data/Kafka, low latency in trading.',
+      'Spring AI and ONNX Runtime let Java backends connect to AI workflows without throwing away existing services.',
+      'Smart cards/IoT and security audits reward tight bounds checks, least privilege, and careful input validation.',
+    ],
+    code: `// Bonus Level: Routing workloads across the Java ecosystem\nimport java.util.List;\n\nenum Domain {\n    BANKING_API, STREAMING_KAFKA, EDGE_IOT, AI_GATEWAY, GAME_MODS, SECURITY_AUDIT\n}\n\npublic class Main {\n    static String primaryFocus(Domain d) {\n        return switch (d) {\n            case BANKING_API -> "Idempotency, audit logs & strict types";\n            case STREAMING_KAFKA -> "Partitioned events & backpressure";\n            case EDGE_IOT -> "Tiny footprint & constrained memory";\n            case AI_GATEWAY -> "Spring AI / ONNX Runtime & timeouts";\n            case GAME_MODS -> "Tick loops & event hooks (Minecraft)";\n            case SECURITY_AUDIT -> "Auth checks, crypto hygiene & deps";\n        };\n    }\n\n    public static void main(String[] args) {\n        List<Domain> roadmap = List.of(\n            Domain.BANKING_API,\n            Domain.AI_GATEWAY,\n            Domain.SECURITY_AUDIT\n        );\n        for (Domain d : roadmap) {\n            System.out.println(d + " -> " + primaryFocus(d));\n        }\n    }\n}`,
+    tryTask: 'Add Domain.TRADING_ENGINE and Domain.SEARCH_INDEX to the switch expression, then print them in main.',
+    questions: [
+      {
+        prompt: 'Why do core banking systems and payment gateways lean heavily on typed, structured languages like Java?',
+        options: [
+          'They prioritize correctness, transaction safety, maintainability, and clear contracts',
+          'Because Java cannot connect to databases or networks',
+          'To eliminate all error handling at runtime',
+          'Because browsers only execute .class files natively',
+        ],
+        answer: 'They prioritize correctness, transaction safety, maintainability, and clear contracts',
+      },
+      {
+        prompt: 'Where do Kafka, Elasticsearch, Spark, and Flink mostly fit in the Java ecosystem?',
+        options: [
+          'Event streaming, search, and big data processing pipelines',
+          'CSS animations and browser font rendering',
+          'BIOS firmware stored inside monitor cables',
+          'Replacing every SQL table with plain text files',
+        ],
+        answer: 'Event streaming, search, and big data processing pipelines',
+      },
+      {
+        prompt: 'What is a practical way teams bring AI into existing Java services?',
+        options: [
+          'Integrating via APIs, Spring AI, or ONNX Runtime while keeping core services intact',
+          'Deleting all classes and turning the app into static HTML',
+          'Disabling exception handling across the JVM',
+          'Compiling prompts directly into CSS variables',
+        ],
+        answer: 'Integrating via APIs, Spring AI, or ONNX Runtime while keeping core services intact',
+      },
+    ],
+  },
  
 ]
 
