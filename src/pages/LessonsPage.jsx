@@ -1,4 +1,5 @@
 import PythonTrack from '../components/python'
+import JavaTrack from '../components/java'
 
 export default function LessonsPage({
   activeLanguage,
@@ -7,6 +8,7 @@ export default function LessonsPage({
   onOpenEditor,
   onCompleteLevel,
   completedPythonLevels = [],
+  completedJavaLevels = [],
 }) {
   return (
     <main className="lessons-page">
@@ -38,6 +40,11 @@ export default function LessonsPage({
           onOpenEditor={onOpenEditor}
           onCompleteLevel={onCompleteLevel}
         />
+      ) : activeLanguage === 'Java' ? (
+        <JavaTrack
+          onOpenEditor={onOpenEditor}
+          onCompleteLevel={onCompleteLevel}
+        />
       ) : (
         <section className="section">
           <div className="container">
@@ -45,16 +52,26 @@ export default function LessonsPage({
               <span className="challenge-badge">{activeLanguage.toUpperCase()} · COMING NEXT</span>
               <h2>{activeLanguage} Lessons Are Being Built</h2>
               <p>
-                Python is currently our active B1 pilot track ({completedPythonLevels.length}/3 levels completed).
-                Switch back to Python to start your first lesson now.
+                Python ({completedPythonLevels.length}/13 levels completed) and Java (
+                {completedJavaLevels.length} levels completed) are currently active pilot tracks.
+                Switch back to Python or Java to jump into your lessons now.
               </p>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => onSelectLanguage('Python')}
-              >
-                Go to Python Lessons →
-              </button>
+              <div className="pane-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => onSelectLanguage('Python')}
+                >
+                  Go to Python Lessons →
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => onSelectLanguage('Java')}
+                >
+                  Go to Java Lessons →
+                </button>
+              </div>
             </div>
           </div>
         </section>
