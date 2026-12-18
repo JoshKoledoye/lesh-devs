@@ -17,7 +17,7 @@ const languages = [
     name: 'Python',
     symbol: 'Py',
     logoSrc: pythonLogo,
-    lessons: 12,
+    lessons: 13,
     statusLabel: 'Active Pilot',
     topic: 'History, syntax & AI/ML',
     code: '01',
@@ -27,11 +27,11 @@ const languages = [
     name: 'Java',
     symbol: 'Jv',
     logoSrc: javaLogo,
-    lessons: 10,
-    statusLabel: 'Track Planned',
-    topic: 'Classes & objects',
+    lessons: 12,
+    statusLabel: 'Active Pilot',
+    topic: 'Types, loops & OOP',
     code: '02',
-    tag: 'Enterprise OOP',
+    tag: 'Intro CS & OOP',
   },
   {
     name: 'HTML',
@@ -200,6 +200,10 @@ export default function App() {
   const [notice, setNotice] = useState('')
   const [isEditorOpen, setIsEditorOpen] = useState(false)
   const [editorSnippet, setEditorSnippet] = useState('')
+  const [completedLevels, setCompletedLevels] = useState({
+    Python: [],
+    Java: [],
+  })
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -267,7 +271,7 @@ export default function App() {
       setChallengeIndex(index)
       resetChallengeFeedback()
     }
-    if (name === 'Python') {
+    if (name === 'Python' || name === 'Java') {
       navigateToPage('lessons')
     }
   }
@@ -276,6 +280,15 @@ export default function App() {
     if (language) setActiveLanguage(language)
     if (typeof snippet === 'string') setEditorSnippet(snippet)
     setIsEditorOpen(true)
+  }
+
+  function handleCompleteLevel(levelId) {
+    const trackKey = activeLanguage === 'Java' ? 'Java' : 'Python'
+    setCompletedLevels((prev) => {
+      const existing = prev[trackKey] || []
+      if (existing.includes(levelId)) return prev
+      return { ...prev, [trackKey]: [...existing, levelId] }
+    })
   }
 
   return (
@@ -353,7 +366,6 @@ export default function App() {
               aria-pressed={theme === 'dark'}
             >
               <span>{theme === 'dark' ? '☀' : '☾'}</span>
-              <span>{theme === 'dark' ? '' : ''}</span>
             </button>
             <button
               type="button"
@@ -372,6 +384,9 @@ export default function App() {
           onSelectLanguage={setActiveLanguage}
           onBackHome={() => navigateToPage('home')}
           onOpenEditor={handleOpenEditorFromLesson}
+          onCompleteLevel={handleCompleteLevel}
+          completedPythonLevels={completedLevels.Python}
+          completedJavaLevels={completedLevels.Java}
         />
       ) : (
         <main id="top" className="duo-pop">
@@ -386,15 +401,18 @@ export default function App() {
                   Master the foundations of programming. That's it <span className="dot">.</span>
                 </h1>
                 <p className="hero-subtitle">
-                  Learn how to program from absolute zero in 6 core languages laguages: Python, Java, Javascript, HTML, CSS and C
+                  Learn how to program from absolute zero in 6 core languages: Python, Java, JavaScript, HTML, CSS and C
                 </p>
                 <div className="hero-cta-row">
                   <button
                     type="button"
                     className="btn btn-primary duo-3d"
-                    onClick={() => navigateToPage('lessons')}
+                    onClick={() => {
+                      setActiveLanguage('Java')
+                      navigateToPage('lessons')
+                    }}
                   >
-                    Start Python Lessons <span>→</span>
+                    Start Java Lessons <span>→</span>
                   </button>
                   <a className="btn btn-outline duo-3d" href="#arena">
                     Try Live Challenge
@@ -476,7 +494,7 @@ export default function App() {
                 <span className="section-kicker">Quiz Sanctum</span>
                 <h2>Test your programming knowledge in the quiz sanctum.</h2>
                 <p>
-                   skill level is determined via percentage score and overall ranking (S-A-B-C-D-E tier)—sign in required to save ranking
+                  Skill level is determined via percentage score and overall ranking (S-A-B-C-D-E tier)—sign in required to save ranking.
                 </p>
                 <div className="arena-pills">
                   <span>✓ NO SIGN-IN NEEDED</span>
@@ -503,9 +521,7 @@ export default function App() {
                       <button
                         type="button"
                         key={option}
-                        className={`option-btn duo-3d ${isSelected ? 'is-selected' : ''} ${
-                          isRightOption ? 'is-correct' : ''
-                        } ${isWrongPick ? 'is-wrong' : ''}`}
+                        className={`option-btn duo-3d ${isSelected ? 'is-selected' : ''} ${ isRightOption ? 'is-correct' : '' } ${isWrongPick ? 'is-wrong' : ''}`}
                         onClick={() => !answered && setSelectedAnswer(option)}
                         disabled={answered}
                       >
