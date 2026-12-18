@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import CodeBlock from './CodeBlock'
+import MinecraftSteveWidget from './MinecraftSteveWidget'
 
 const JAVA_LEVELS = [
  
@@ -34,11 +35,13 @@ const JAVA_LEVELS = [
         heading: 'Why This Matters in Intro CS & Real Engineering',
         body: 'In your intro course, understanding the JVM explains why a compile-time error (bad type or missing semicolon) differs from a runtime exception (NullPointerException or OutOfMemoryError). In industry—FinTech ledgers, Spring Boot APIs, Android/ART ecosystems, and big data engines—JVM tuning, heap sizing, and JIT warm-up directly affect latency and throughput.',
       },
+     
      {
         heading: 'Famous JVM Proof: Minecraft: Java Edition',
         variant: 'minecraft',
         body: 'One of the most famous JVM programs in the world is Minecraft: Java Edition, originally created in 2009 by Swedish programmer Markus "Notch" Persson (later expanded by Mojang Studios). Its block worlds, redstone logic, and mod ecosystem show how Java’s cross-platform bytecode and rich tooling can power a game for over a decade.',
       },
+     
     ],
     checkpoints: [
       'JDK = dev tools + runtime; JVM = the virtual machine that verifies, optimizes, and executes .class bytecode.',
@@ -899,37 +902,11 @@ export default function JavaTrack({ onOpenEditor, onCompleteLevel }) {
                 key={sec.heading}
                 className={`lesson-block-card ${isMinecraft ? 'mc-callout' : ''}`}
               >
-                {isMinecraft && (
-                  <div className="mc-banner-top" aria-hidden="true">
-                    <div className="mc-voxel-strip">
-                      <svg viewBox="0 0 32 32" className="mc-cube">
-                        <rect width="32" height="32" fill="#6b4423" />
-                        <rect width="32" height="11" fill="#5cb85c" />
-                        <rect x="4" y="11" width="5" height="5" fill="#5cb85c" />
-                        <rect x="20" y="11" width="6" height="4" fill="#5cb85c" />
-                      </svg>
-                      <svg viewBox="0 0 32 32" className="mc-cube">
-                        <rect width="32" height="32" fill="#7a7d82" />
-                        <rect x="6" y="7" width="7" height="6" fill="#4ce3f2" />
-                        <rect x="18" y="16" width="8" height="7" fill="#4ce3f2" />
-                      </svg>
-                      <svg viewBox="0 0 32 32" className="mc-cube">
-                        <rect width="32" height="32" fill="#c91f1f" />
-                        <rect x="5" y="5" width="9" height="9" fill="#ff4d4d" />
-                        <rect x="18" y="18" width="8" height="8" fill="#8f1212" />
-                      </svg>
-                      <svg viewBox="0 0 32 32" className="mc-cube">
-                        <rect width="32" height="32" fill="#e6b800" />
-                        <rect x="4" y="4" width="24" height="4" fill="#ffe066" />
-                        <rect x="4" y="24" width="24" height="4" fill="#b38f00" />
-                      </svg>
-                    </div>
-                    <span className="mc-pill">NOTCH · 2009 · JVM</span>
-                  </div>
-                )}
+               
 
                 <h3>{sec.heading}</h3>
                 <p>{sec.body}</p>
+               {sec.variant === 'minecraft' && <MinecraftSteveWidget />}
               </div>
             )
           })}
