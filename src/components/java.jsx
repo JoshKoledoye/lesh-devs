@@ -2,58 +2,81 @@ import { useEffect, useState } from 'react'
 import CodeBlock from './CodeBlock'
 
 const JAVA_LEVELS = [
-  {
+ {
     id: 1,
     levelTag: 'LEVEL 01',
-    title: 'History, JVM & Why Java Powers Intro Courses & Industry',
+    title: 'History, JVM Architecture & Why Java Powers Intro Courses & Industry',
     summary:
-      'Created in the mid-1990s by James Gosling and team at Sun Microsystems, Java runs on the Java Virtual Machine (JVM) so compiled code can run across platforms—making it a staple in intro CS classes, banks, and backend systems.',
+      'Created in the mid-1990s by James Gosling and team at Sun Microsystems, Java runs on the Java Virtual Machine (JVM). Instead of compiling straight to one CPU’s machine code, Java compiles into portable bytecode that the JVM loads, verifies, optimizes, and executes.',
     sections: [
       {
-        heading: 'From Oak to Java & the JVM',
-        body: 'Java began around 1991 at Sun Microsystems (led by James Gosling) and was officially released in 1995. Its big breakthrough was compiling source code into platform-neutral bytecode that runs inside the Java Virtual Machine (JVM), rather than locking straight into one chip or operating system.',
+        heading: 'From Oak to Java & JDK vs. JRE vs. JVM',
+        body: 'Java started around 1991 as "Oak" at Sun Microsystems (led by James Gosling) and was officially released in 1995. When people say "Java," it helps to separate three layers: the JDK (Java Development Kit—compiler javac, debugger, tools, plus the runtime), the JRE/runtime libraries (standard classes like java.lang and java.util), and the JVM (the abstract execution engine that actually runs your compiled .class bytecode on Windows, macOS, or Linux).',
       },
       {
-        heading: 'Why Courses & Employers Use Java',
-        body: 'Intro programming courses love Java because static typing catches mistakes early, teaches explicit structure, and prepares you for object-oriented design. In industry, it powers FinTech ledgers, Spring Boot APIs, Android apps, and large enterprise systems.',
+        heading: 'Compilation Pipeline: .java → .class Bytecode',
+        body: 'When you write Main.java, the javac compiler checks syntax and types and outputs Main.class containing JVM bytecode—compact, stack-based instructions (like iload, iadd, invokevirtual). Because bytecode targets the JVM specification rather than x86 or ARM directly, the same .class file or .jar archive can move across machines that have a compatible JVM.',
       },
       {
-        heading: 'Anatomy of a Basic Java Program',
-        body: 'In classic Java, code lives inside a class (like Main), statements end with a semicolon (;), curly braces { } group blocks of code, and execution starts at the main method.',
+        heading: 'Class Loader Subsystem (Loading, Linking & Initialization)',
+        body: 'Before a method runs, the JVM’s Class Loader brings types in lazily using delegation (Bootstrap → Platform/Extension → Application class loaders). Linking then does three crucial checks: Verification (rejects corrupted or unsafe bytecode so memory safety holds), Preparation (allocates static fields and sets default zero values), and Resolution (connects symbolic references). Finally, Initialization runs static blocks and static field assignments.',
+      },
+      {
+        heading: 'JVM Runtime Memory Areas (Heap, Stacks & Metaspace)',
+        body: 'Inside a running JVM, memory is split so threads stay safe and predictable. Each thread gets its own JVM Stack (frames for method calls, local variables, and operand stacks), a Program Counter (PC) register (current bytecode instruction), and a Native Method Stack (for JNI/native calls). Shared across threads are the Heap (where objects and arrays live) and the Method Area / Metaspace (class metadata, constant pools, and method code).',
+      },
+      {
+        heading: 'Execution Engine: Interpreter, JIT Compiler & Garbage Collection',
+        body: 'At startup, the JVM interprets bytecode immediately so launch times stay snappy. As code runs, profilers spot "hot" loops and methods and hand them to the Just-In-Time (JIT) compiler (such as C2/Tiered compilation in HotSpot) to translate them into native machine code with optimizations like inlining and escape analysis. Meanwhile, the Garbage Collector (such as G1 or ZGC) tracks reachable references from GC roots and reclaims unreachable objects on the Heap so you rarely manage free() manually.',
+      },
+      {
+        heading: 'Why This Matters in Intro CS & Real Engineering',
+        body: 'In your intro course, understanding the JVM explains why a compile-time error (bad type or missing semicolon) differs from a runtime exception (NullPointerException or OutOfMemoryError). In industry—FinTech ledgers, Spring Boot APIs, Android/ART ecosystems, and big data engines—JVM tuning, heap sizing, and JIT warm-up directly affect latency and throughput.',
       },
     ],
     checkpoints: [
-      'Java compiles into bytecode that runs on the Java Virtual Machine (JVM) across operating systems.',
-      'Static types and clear structure make Java common in both intro CS courses and large backend systems.',
-      'Statements end with semicolons (;) and code blocks are grouped with curly braces { }.',
+      'JDK = dev tools + runtime; JVM = the virtual machine that verifies, optimizes, and executes .class bytecode.',
+      'Class loading follows Loading → Linking (Verify, Prepare, Resolve) → Initialization.',
+      'Stacks and PC registers are per-thread; the Heap and class metadata/Metaspace are shared.',
+      'The Execution Engine combines interpretation, JIT native compilation, and Garbage Collection.',
     ],
-    code: `// Level 01: First Java check-in\npublic class Main {\n    public static void main(String[] args) {\n        String creator = "James Gosling";\n        String trackGoal = "Intro CS & OOP";\n\n        System.out.println("Created by: " + creator);\n        System.out.println("Focus: " + trackGoal);\n    }\n}`,
-    tryTask: 'Change trackGoal to "Backend APIs" or "Android" in the editor and trace what gets printed.',
+    code: `// Level 01: Inspecting the JVM runtime from inside Java\npublic class Main {\n    public static void main(String[] args) {\n        String creator = "James Gosling";\n        String vmName = System.getProperty("java.vm.name");\n        String vmVersion = System.getProperty("java.vm.version");\n        long maxHeapMb = Runtime.getRuntime().maxMemory() / (1024 * 1024);\n\n        System.out.println("Created by: " + creator);\n        System.out.println("JVM: " + vmName + " (" + vmVersion + ")");\n        System.out.println("Max Heap (MB): " + maxHeapMb);\n    }\n}`,
+    tryTask: 'Trace what each System.getProperty / Runtime call reports, and note why maxMemory() is a JVM heap limit rather than total RAM.',
     questions: [
       {
-        prompt: 'What allows Java programs to run across different operating systems via the JVM?',
+        prompt: 'What is the main job of the bytecode Verification step during JVM linking?',
         options: [
-          'Java compiles code into bytecode executed by the Java Virtual Machine',
-          'Java skips compilation and only runs inside CSS files',
-          'Every Java file must be rewritten in assembly for each OS',
-          'Java disables all type checking at runtime',
+          'To format source code indentation automatically',
+          'To check that bytecode is structurally valid and type-safe before execution',
+          'To convert .java files into HTML documentation',
+          'To delete unused local variables from the source file',
         ],
-        answer: 'Java compiles code into bytecode executed by the Java Virtual Machine',
+        answer: 'To check that bytecode is structurally valid and type-safe before execution',
+      },
+      {
+        prompt: 'Which JVM memory areas are created per thread rather than shared across all threads?',
+        options: [
+          'JVM Stack, PC register, and Native Method Stack',
+          'Heap and Metaspace only',
+          'Constant pool and garbage collector queues only',
+          'Disk swap and OS page cache',
+        ],
+        answer: 'JVM Stack, PC register, and Native Method Stack',
+      },
+      {
+        prompt: 'How does the JIT (Just-In-Time) compiler improve on pure bytecode interpretation?',
+        options: [
+          'It skips type checking during compilation',
+          'It compiles frequently executed ("hot") bytecode into optimized native machine code at runtime',
+          'It disables Garbage Collection permanently',
+          'It stores all objects on the CPU registers instead of RAM',
+        ],
+        answer: 'It compiles frequently executed ("hot") bytecode into optimized native machine code at runtime',
       },
       {
         prompt: 'Which character typically ends a statement in Java?',
         options: ['A colon (:)', 'A semicolon (;)', 'A comma (,)', 'A tilde (~)'],
         answer: 'A semicolon (;)',
-      },
-      {
-        prompt: 'Why do many intro programming courses and companies use Java?',
-        options: [
-          'It has no type checking and never compiles code',
-          'It offers strong static typing, mature tooling, performance, and long-term maintainability',
-          'It can only run single-line scripts',
-          'It replaces SQL databases automatically',
-        ],
-        answer: 'It offers strong static typing, mature tooling, performance, and long-term maintainability',
       },
     ],
   },
